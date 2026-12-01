@@ -37,7 +37,7 @@
 </section>
 <section class="section">
   <div class="wrap">
-    <div class="head rv"><span class="kicker">Beyond the product list</span><h2>Everything else we build</h2><p>Our products are the packaged part of a wider range. These solution areas cover the rest, from fleet and institute software to port systems and training rooms.</p></div>
+    <div class="head rv"><span class="kicker">Beyond the product list</span><h2>Everything else we build</h2><p>Our products are the packaged part of a wider range. These solution areas cover the rest, from fleet and institute software to port systems and training rooms. For the simulators specifically, see <a href="/simulators">the range compared</a>.</p></div>
     <div class="range"><% solutions.forEach((s, i) => { %><a class="card rv rv-d<%= (i % 3) + 1 %>" href="/solutions/<%= s.slug %>"><span class="ic"><%- icon(s.icon) %></span><h3><%= s.name %></h3><p><%= s.summary %></p></a><% }) %></div>
   </div>
 </section>
@@ -53,5 +53,5 @@
     <div class="bp"><% buying.forEach((b, i) => { %><div class="rv rv-d<%= i + 1 %>"><h4><%= b.title %></h4><p><%= b.text %></p></div><% }) %></div>
   </div>
 </section>
-<%- include('../partials/cta', { title: 'Want to see a product working?', text: 'A demonstration on your own PCs or online.', label: 'Request a demo', href: '/contact?topic=A+demonstration', mist: true }) %>
+<%- include('../partials/cta', { title: 'Want to see a product working?', text: 'A demonstration on your own PCs or online.', label: 'Request a demo', href: '/demo', mist: true }) %>
 <%- include('../partials/foot') %>

@@ -1,0 +1,26 @@
+<%- include('../partials/head') %>
+<section class="banner">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Client area</span></nav>
+    <h1>Welcome, <%= u.contact_name || u.organisation %></h1>
+    <p><%= u.organisation %><%= prods.length ? ' · ' + prods.map(p => p.name).join(', ') : '' %></p>
+    <form method="post" action="/portal/logout" style="margin-top:22px"><button class="btn btn-ghost" type="submit">Sign out</button></form>
+  </div>
+</section>
+<% const kinds = { manual: 'Manuals', software: 'Software and updates', notes: 'Release notes', other: 'Other files' }; const groups = {}; downloads.forEach(d => { (groups[d.kind] = groups[d.kind] || []).push(d); }); %>
+<section class="section">
+  <div class="wrap">
+    <% if (!downloads.length) { %><p class="empty" style="display:block">Nothing is available for download yet. We will add files as they are released.</p><% } %>
+    <% Object.keys(kinds).forEach(k => { if (!groups[k]) return; %>
+    <div class="head rv" style="margin-bottom:20px"><span class="kicker"><%= kinds[k] %></span></div>
+    <div class="jobs rv" style="margin-bottom:44px"><% groups[k].forEach(d => { %>
+      <a class="job" href="<%= d.file_url %>" target="_blank" rel="noopener" <%= /\.(pdf|zip|exe|msi)(\?|$)/i.test(d.file_url) ? 'download' : '' %>>
+        <div><b><%= d.title %><%= d.version ? ' · v' + d.version : '' %></b><span><%= d.description %></span><div class="tags"><% [d.product ? (prods.find(p => p.slug === d.product) || {}).name || d.product : 'All products', d.released_at ? new Date(d.released_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : ''].filter(Boolean).forEach(t => { %><em><%= t %></em><% }) %></div></div>
+        <span class="link-arrow">Download <%- icon('arrow') %></span>
+      </a>
+    <% }) %></div>
+    <% }) %>
+    <div class="hours rv"><b>Need help?</b>Write to <a href="mailto:<%= settings.contact_email %>"><%= settings.contact_email %></a><%= settings.contact_phone ? ' or call ' + settings.contact_phone : '' %>. Support is included with every product.</div>
+  </div>
+</section>
+<%- include('../partials/foot') %>

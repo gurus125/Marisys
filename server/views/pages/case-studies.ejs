@@ -1,0 +1,13 @@
+<%- include('../partials/head') %>
+<%- include('../partials/banner', { crumbs: [{ label: 'Case studies' }], title: 'Case studies', lead: 'Where Marisys simulators and software are installed, how many seats, and what the institute or company does with them.', image: '' }) %>
+<section class="section">
+  <div class="wrap">
+    <% if (items.length) { %>
+    <div class="posts"><% items.forEach((c, i) => { %><%- include('../partials/case-card', { c, i }) %><% }) %></div>
+    <% } else { %>
+    <p class="empty" style="display:block;margin-top:0">Case studies are being written. In the meantime, <a href="/demo">book a demonstration</a> to see the products working.</p>
+    <% } %>
+  </div>
+</section>
+<%- include('../partials/cta', { title: 'Want your institute here?', text: 'See a product working first. A demonstration on your own PCs or online.', label: 'Book a demo', href: '/demo', mist: true }) %>
+<%- include('../partials/foot') %>

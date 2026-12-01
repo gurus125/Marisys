@@ -144,3 +144,15 @@ code { background: var(--mist); padding: 2px 5px; border-radius: 4px; font-size:
   .tiles { grid-template-columns: 1fr 1fr; }
   .row2, .row3 { grid-template-columns: 1fr; }
 }
+
+/* additions: demo statuses, crop, preview, checks, drag */
+.pill.contacted { background: #fff4e0; color: var(--amber); } .pill.scheduled { background: #e2f3ff; color: var(--sea); } .pill.done { background: #e6f7ee; color: var(--green); } .pill.cancelled { background: #f3f3f3; color: #777; }
+.md-preview { border: 1px solid #cbd7e4; border-radius: 8px; padding: 14px 16px; background: #fff; min-height: 120px; max-height: 480px; overflow: auto; font-size: 14.5px; }
+.md-preview h2 { font-size: 20px; margin: 16px 0 8px; } .md-preview h3 { font-size: 16px; margin: 14px 0 6px; } .md-preview p { margin: 0 0 10px; } .md-preview img { max-width: 100%; border-radius: 6px; }
+.checks { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 10px 12px; border: 1px solid #cbd7e4; border-radius: 8px; background: #fff; }
+.chk { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; font-size: 13.5px; margin: 0; }
+.item.dragging { opacity: .45; }
+.crop-stage { position: relative; margin: 0 auto; max-width: 100%; overflow: hidden; border-radius: 8px; background: #111; touch-action: none; }
+.crop-stage canvas { display: block; max-width: 100%; }
+.crop-box { position: absolute; border: 2px solid var(--cyan); box-shadow: 0 0 0 9999px rgba(4,13,29,.55); cursor: move; box-sizing: border-box; }
+.crop-box i { position: absolute; right: -8px; bottom: -8px; width: 18px; height: 18px; border-radius: 50%; background: var(--cyan); cursor: nwse-resize; }

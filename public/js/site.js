@@ -121,16 +121,19 @@
   }
 
   // ----- enquiry form
-  var form = $('#enquiry');
+  var form = $('#enquiry') || $('#demo-form');
+  var endpoint = form && form.id === 'demo-form' ? '/api/demo' : '/api/enquiries';
+  var cityWrap = $('#d-city-wrap');
+  if (cityWrap) $$('input[name=mode]').forEach(function (r) { r.addEventListener('change', function () { cityWrap.style.display = $('input[name=mode]:checked').value === 'onsite' ? '' : 'none'; }); });
   if (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var btn = form.querySelector('button[type=submit]'), err = $('#ferr'), sent = $('#sent');
       err.style.display = 'none'; sent.style.display = 'none';
-      var data = {}; $$('input, select, textarea', form).forEach(function (f) { if (f.name) data[f.name] = f.value; });
+      var data = {}; $$('input, select, textarea', form).forEach(function (f) { if (!f.name) return; if (f.type === 'radio') { if (f.checked) data[f.name] = f.value; } else data[f.name] = f.value; });
       data.source = form.getAttribute('data-source') || 'contact';
       btn.disabled = true;
-      fetch('/api/enquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
         .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (res) {
           if (!res.ok) { err.textContent = res.j.error || 'Something went wrong. Please try again.'; err.style.display = 'block'; return; }

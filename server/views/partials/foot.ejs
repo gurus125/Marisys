@@ -21,7 +21,7 @@
         <li><a href="/contact">Contact</a></li>
         <% footerPages.forEach(p => { %><li><a href="/<%= p.slug %>"><%= p.title %></a></li><% }) %>
       </ul></div>
-      <div><h5>Products</h5><ul><li><a href="/products">All products</a></li><% footerProducts.forEach(p => { %><li><a href="/products/<%= p.slug %>"><%= p.name %></a></li><% }) %></ul></div>
+      <div><h5>Products</h5><ul><li><a href="/products">All products</a></li><li><a href="/simulators">Simulator range</a></li><li><a href="/demo">Book a demo</a></li><% if (settings.show_case_studies === "1") { %><li><a href="/case-studies">Case studies</a></li><% } %><% if (settings.portal_enabled === "1") { %><li><a href="/portal">Client area</a></li><% } %><% footerProducts.forEach(p => { %><li><a href="/products/<%= p.slug %>"><%= p.name %></a></li><% }) %></ul></div>
       <div><h5>Solutions</h5><ul><% footerSolutions.forEach(s => { %><li><a href="/solutions/<%= s.slug %>"><%= s.name %></a></li><% }) %></ul></div>
     </div>
     <div class="legal">

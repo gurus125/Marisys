@@ -21,7 +21,7 @@
         <div class="prose" style="margin-bottom:22px"><%- md(p.description) %></div>
         <% if (p.key_facts.length) { %><div class="keyfacts"><% p.key_facts.forEach(k => { %><div class="kf"><b><%= k.value %></b><span><%= k.label %></span></div><% }) %></div><% } %>
         <div class="pd-actions">
-          <a class="btn btn-dark" href="/contact?topic=A+demonstration&product=<%= encodeURIComponent(p.name) %>">Request a demo</a>
+          <a class="btn btn-dark" href="/demo?product=<%= encodeURIComponent(p.name) %>">Request a demo</a>
           <a class="btn btn-line" href="/contact?topic=A+product&product=<%= encodeURIComponent(p.name) %>">Ask for a quote</a>
           <% if (p.brochure_url) { %><a class="btn btn-line" href="<%= p.brochure_url %>" target="_blank" rel="noopener">Brochure (PDF)</a><% } %>
         </div>
@@ -97,8 +97,17 @@
 </section>
 <% } %>
 
-<% if (others.length) { %>
+<% if (caseStudies.length) { %>
 <section class="section">
+  <div class="wrap">
+    <div class="head row rv"><div><span class="kicker">In use</span><h2>Institutes using <%= p.name %></h2></div><a class="link-arrow" href="/case-studies">All case studies <%- icon('arrow') %></a></div>
+    <div class="posts"><% caseStudies.forEach((c, i) => { %><%- include('../partials/case-card', { c, i }) %><% }) %></div>
+  </div>
+</section>
+<% } %>
+
+<% if (others.length) { %>
+<section class="section <%= caseStudies.length ? 'mist' : '' %>">
   <div class="wrap">
     <div class="head row rv"><div><span class="kicker">More</span><h2>Other products</h2></div><a class="link-arrow" href="/products">All products <%- icon('arrow') %></a></div>
     <div class="pgrid" style="margin-top:0"><% others.slice(0, 3).forEach((o, i) => { %><a class="pcard rv rv-d<%= i + 1 %>" href="/products/<%= o.slug %>"><div class="thumb"><% if (o.hero_image) { %><img src="<%= o.hero_image %>" alt="" loading="lazy" data-fallback-hide="1"><% } %><span class="cat"><%= o.category_name || 'Product' %></span></div><div class="pb"><span class="model"><%= o.model_code %></span><h3><%= o.name %></h3><p><%= o.summary %></p></div></a><% }) %></div>
@@ -106,5 +115,5 @@
 </section>
 <% } %>
 
-<%- include('../partials/cta', { title: 'See ' + p.name + ' working', text: 'A demonstration on your own PCs or online.', label: 'Request a demo', href: '/contact?topic=A+demonstration&product=' + encodeURIComponent(p.name), mist: !others.length }) %>
+<%- include('../partials/cta', { title: 'See ' + p.name + ' working', text: 'A demonstration on your own PCs or online.', label: 'Request a demo', href: '/demo?product=' + encodeURIComponent(p.name), mist: !others.length }) %>
 <%- include('../partials/foot') %>

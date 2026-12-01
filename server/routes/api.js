@@ -43,8 +43,11 @@ const RESOURCES = {
   testimonials: { table: 'testimonials', order: 'sort, id', cols: ['quote', 'name', 'role', 'organisation', 'photo', 'sort', 'published'] },
   clients: { table: 'clients', order: 'sort, id', cols: ['name', 'logo', 'url', 'sort', 'published'] },
   subscribers: { table: 'subscribers', order: 'id DESC', cols: ['email'] },
+  case_studies: { table: 'case_studies', slugFrom: 'title', order: 'featured DESC, sort, published_at DESC', cols: ['slug', 'title', 'client_name', 'client_logo', 'location', 'product', 'seats', 'installed_on', 'cover_image', 'images', 'courses', 'results', 'summary', 'body', 'quote', 'quote_name', 'quote_role', 'published', 'featured', 'sort', 'published_at', 'meta_title', 'meta_description'] },
+  client_accounts: { table: 'client_accounts', order: 'organisation, id', cols: ['organisation', 'contact_name', 'email', 'products', 'notes', 'active'], password: true },
+  downloads: { table: 'downloads', order: 'product, released_at DESC, sort', cols: ['title', 'description', 'kind', 'product', 'version', 'file_url', 'released_at', 'published', 'sort'] },
 };
-const INT_COLS = new Set(['category_id', 'featured', 'sort', 'published', 'show_in_footer']);
+const INT_COLS = new Set(['category_id', 'featured', 'sort', 'published', 'show_in_footer', 'active']);
 
 function clean(resCfg, body, existing) {
   const out = {};
@@ -58,6 +61,13 @@ function clean(resCfg, body, existing) {
   }
   if (resCfg.slugFrom && resCfg.cols.includes('slug')) {
     out.slug = slugify(out.slug || existing?.slug || out[resCfg.slugFrom] || body[resCfg.slugFrom]);
+  }
+  if (resCfg.password) {
+    if (body.password) {
+      if (String(body.password).length < 8) throw new Error('Password must be at least 8 characters.');
+      out.password_hash = bcrypt.hashSync(String(body.password), 10);
+    }
+    if (out.email) out.email = out.email.toLowerCase().trim();
   }
   return serialiseRow(resCfg.table, out);
 }
@@ -75,7 +85,7 @@ router.get('/resources/:res/:id', (req, res) => {
 });
 router.post('/resources/:res', (req, res) => {
   const cfg = RESOURCES[req.params.res]; if (!cfg) return res.status(404).json({ error: 'Unknown resource' });
-  const data = clean(cfg, req.body || {});
+  let data; try { data = clean(cfg, req.body || {}); } catch (e) { return res.status(400).json({ error: e.message }); }
   const keys = Object.keys(data);
   if (!keys.length) return res.status(400).json({ error: 'Nothing to save' });
   try {
@@ -87,7 +97,7 @@ router.put('/resources/:res/:id', (req, res) => {
   const cfg = RESOURCES[req.params.res]; if (!cfg) return res.status(404).json({ error: 'Unknown resource' });
   const existing = db.prepare(`SELECT * FROM ${cfg.table} WHERE id = ?`).get(req.params.id);
   if (!existing) return res.status(404).json({ error: 'Not found' });
-  const data = clean(cfg, req.body || {}, existing);
+  let data; try { data = clean(cfg, req.body || {}, existing); } catch (e) { return res.status(400).json({ error: e.message }); }
   const keys = Object.keys(data);
   if (!keys.length) return res.status(400).json({ error: 'Nothing to save' });
   try {
@@ -156,6 +166,45 @@ router.put('/enquiries/:id', (req, res) => {
 });
 router.delete('/enquiries/:id', (req, res) => { db.prepare('DELETE FROM enquiries WHERE id = ?').run(req.params.id); res.json({ ok: true }); });
 
+// ---------------------------------------------------------------- demo requests
+router.get('/demos', (req, res) => {
+  const { status, q } = req.query;
+  const where = [], args = [];
+  if (status && status !== 'all') { where.push('status = ?'); args.push(status); }
+  if (q) { where.push('(name LIKE ? OR email LIKE ? OR organisation LIKE ? OR courses LIKE ?)'); for (let i = 0; i < 4; i++) args.push(`%${q}%`); }
+  res.json({ items: db.prepare(`SELECT * FROM demo_requests ${where.length ? 'WHERE ' + where.join(' AND ') : ''} ORDER BY id DESC LIMIT 500`).all(...args) });
+});
+router.get('/demos/export.csv', (req, res) => {
+  const rows = db.prepare('SELECT id, created_at, status, scheduled_at, name, organisation, email, phone, org_type, product, mode, city, seats, courses, date_1, date_2, time_slot, message, notes FROM demo_requests ORDER BY id DESC').all();
+  const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const cols = Object.keys(rows[0] || { id: 1 });
+  res.type('text/csv').attachment('demo-requests.csv').send([cols.join(','), ...rows.map(r => cols.map(c => esc(r[c])).join(','))].join('\n'));
+});
+router.put('/demos/:id', (req, res) => {
+  const { status, notes, scheduled_at } = req.body || {};
+  const sets = [], args = [];
+  if (status) { sets.push('status = ?'); args.push(String(status)); }
+  if (notes !== undefined) { sets.push('notes = ?'); args.push(String(notes)); }
+  if (scheduled_at !== undefined) { sets.push('scheduled_at = ?'); args.push(String(scheduled_at)); }
+  if (!sets.length) return res.status(400).json({ error: 'Nothing to update' });
+  db.prepare(`UPDATE demo_requests SET ${sets.join(', ')}, updated_at = datetime('now') WHERE id = ?`).run(...args, req.params.id);
+  res.json({ item: db.prepare('SELECT * FROM demo_requests WHERE id = ?').get(req.params.id) });
+});
+router.delete('/demos/:id', (req, res) => { db.prepare('DELETE FROM demo_requests WHERE id = ?').run(req.params.id); res.json({ ok: true }); });
+
+// ---------------------------------------------------------------- notifications, preview, backups
+const { testAll } = require('../lib/notify');
+router.post('/notify/test', async (req, res) => res.json({ results: await testAll() }));
+router.get('/notify/status', (req, res) => res.json({ email: !!process.env.SMTP_HOST, whatsapp: !!(process.env.WHATSAPP_TOKEN && process.env.WHATSAPP_PHONE_ID) }));
+
+const { md } = require('../lib/markdown');
+router.post('/preview', (req, res) => res.json({ html: md(String(req.body?.text || '')) }));
+
+const backup = require('../lib/backup');
+router.get('/backups', (req, res) => res.json({ items: backup.listBackups(), dir: backup.BACKUP_DIR }));
+router.post('/backups', (req, res) => { try { res.json({ item: backup.createBackup() }); } catch (e) { res.status(500).json({ error: e.message }); } });
+router.get('/backups/:name', (req, res) => { const p = backup.backupPath(req.params.name); if (!p) return res.status(404).json({ error: 'Not found' }); res.download(p); });
+
 // ---------------------------------------------------------------- media
 const UPLOAD_DIR = path.join(__dirname, '..', '..', 'public', 'uploads');
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
@@ -172,13 +221,30 @@ const upload = multer({
   fileFilter: (req, file, cb) => cb(ALLOWED[file.mimetype] ? null : new Error('Only images, MP4/WebM video and PDF files can be uploaded.'), !!ALLOWED[file.mimetype]),
 });
 router.get('/media', (req, res) => res.json({ items: db.prepare('SELECT * FROM media ORDER BY id DESC').all() }));
+// Pictures larger than MAX_IMAGE_PX on their long side are scaled down on upload, when sharp is available.
+let sharp = null; try { sharp = require('sharp'); } catch { console.warn('sharp is not installed: uploaded pictures are kept at their original size.'); }
+const MAX_IMAGE_PX = Number(process.env.MAX_IMAGE_PX || 1920);
+async function shrink(file) {
+  if (!sharp || !/^image\/(jpeg|png|webp)$/.test(file.mimetype)) return file.size;
+  const p = path.join(UPLOAD_DIR, file.filename);
+  try {
+    const img = sharp(p, { failOn: 'none' }).rotate();
+    const meta = await img.metadata();
+    if (!meta.width || Math.max(meta.width, meta.height) <= MAX_IMAGE_PX) return file.size;
+    const tmp = p + '.tmp';
+    await img.resize({ width: MAX_IMAGE_PX, height: MAX_IMAGE_PX, fit: 'inside', withoutEnlargement: true }).toFormat(meta.format, { quality: 84 }).toFile(tmp);
+    fs.renameSync(tmp, p);
+    return fs.statSync(p).size;
+  } catch (e) { console.error('Resize failed:', e.message); return file.size; }
+}
 router.post('/media', (req, res) => {
-  upload.array('files', 20)(req, res, (err) => {
+  upload.array('files', 20)(req, res, async (err) => {
     if (err) return res.status(400).json({ error: err.message });
     const items = [];
     for (const f of req.files || []) {
       const kind = f.mimetype.startsWith('video/') ? 'video' : f.mimetype === 'application/pdf' ? 'document' : 'image';
-      const r = db.prepare('INSERT INTO media (filename, url, kind, alt, size) VALUES (?, ?, ?, ?, ?)').run(f.filename, `/uploads/${f.filename}`, kind, String(req.body?.alt || ''), f.size);
+      const size = await shrink(f);
+      const r = db.prepare('INSERT INTO media (filename, url, kind, alt, size) VALUES (?, ?, ?, ?, ?)').run(f.filename, `/uploads/${f.filename}`, kind, String(req.body?.alt || ''), size);
       items.push(db.prepare('SELECT * FROM media WHERE id = ?').get(r.lastInsertRowid));
     }
     res.json({ items });
@@ -231,8 +297,9 @@ router.delete('/users/:id', (req, res) => {
 router.get('/dashboard', (req, res) => {
   const c = t => db.prepare(`SELECT COUNT(*) c FROM ${t}`).get().c;
   res.json({
-    counts: { enquiries_new: db.prepare("SELECT COUNT(*) c FROM enquiries WHERE status = 'new'").get().c, enquiries: c('enquiries'), products: c('products'), solutions: c('solutions'), industries: c('industries'), news: c('news'), media: c('media'), subscribers: c('subscribers'), careers: c('careers'), team: c('team') },
+    counts: { enquiries_new: db.prepare("SELECT COUNT(*) c FROM enquiries WHERE status = 'new'").get().c, demos_new: db.prepare("SELECT COUNT(*) c FROM demo_requests WHERE status = 'new'").get().c, demos: c('demo_requests'), enquiries: c('enquiries'), products: c('products'), solutions: c('solutions'), industries: c('industries'), news: c('news'), media: c('media'), subscribers: c('subscribers'), careers: c('careers'), team: c('team'), case_studies: c('case_studies'), client_accounts: c('client_accounts') },
     recent: db.prepare('SELECT id, name, organisation, email, topic, status, created_at FROM enquiries ORDER BY id DESC LIMIT 8').all(),
+    recentDemos: db.prepare('SELECT id, name, organisation, product, mode, date_1, status, created_at FROM demo_requests ORDER BY id DESC LIMIT 6').all(),
     byMonth: db.prepare("SELECT substr(created_at, 1, 7) m, COUNT(*) c FROM enquiries GROUP BY m ORDER BY m DESC LIMIT 12").all(),
   });
 });

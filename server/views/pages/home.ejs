@@ -122,11 +122,20 @@
         <p><%= p.summary %></p>
         <div class="row">
           <a class="btn btn-primary" href="/products/<%= p.slug %>">View product</a>
-          <a class="btn btn-ghost" href="/contact?topic=A+demonstration&product=<%= encodeURIComponent(p.name) %>">Ask for a demo</a>
+          <a class="btn btn-ghost" href="/demo?product=<%= encodeURIComponent(p.name) %>">Ask for a demo</a>
         </div>
       </div>
     </div>
     <% }) %>
+  </div>
+</section>
+<% } %>
+
+<% if (caseStudies.length) { %>
+<section class="section mist">
+  <div class="wrap">
+    <div class="head row rv"><div><span class="kicker">Case studies</span><h2>Where our products are in use</h2></div><a class="link-arrow" href="/case-studies">All case studies <%- icon('arrow') %></a></div>
+    <div class="posts"><% caseStudies.forEach((c, i) => { %><%- include('../partials/case-card', { c, i }) %><% }) %></div>
   </div>
 </section>
 <% } %>

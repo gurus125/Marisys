@@ -229,7 +229,81 @@ CREATE TABLE IF NOT EXISTS subscribers (
   email TEXT NOT NULL UNIQUE,
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
+CREATE TABLE IF NOT EXISTS demo_requests (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  organisation TEXT NOT NULL DEFAULT '',
+  email TEXT NOT NULL,
+  phone TEXT NOT NULL DEFAULT '',
+  org_type TEXT NOT NULL DEFAULT '',
+  product TEXT NOT NULL DEFAULT '',
+  mode TEXT NOT NULL DEFAULT 'online',
+  seats TEXT NOT NULL DEFAULT '',
+  courses TEXT NOT NULL DEFAULT '',
+  date_1 TEXT NOT NULL DEFAULT '',
+  date_2 TEXT NOT NULL DEFAULT '',
+  time_slot TEXT NOT NULL DEFAULT '',
+  city TEXT NOT NULL DEFAULT '',
+  message TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'new',
+  scheduled_at TEXT NOT NULL DEFAULT '',
+  notes TEXT NOT NULL DEFAULT '',
+  ip TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE TABLE IF NOT EXISTS case_studies (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  slug TEXT NOT NULL UNIQUE,
+  title TEXT NOT NULL,
+  client_name TEXT NOT NULL DEFAULT '',
+  client_logo TEXT NOT NULL DEFAULT '',
+  location TEXT NOT NULL DEFAULT '',
+  product TEXT NOT NULL DEFAULT '',
+  seats TEXT NOT NULL DEFAULT '',
+  installed_on TEXT NOT NULL DEFAULT '',
+  cover_image TEXT NOT NULL DEFAULT '',
+  images TEXT NOT NULL DEFAULT '[]',
+  courses TEXT NOT NULL DEFAULT '[]',
+  results TEXT NOT NULL DEFAULT '[]',
+  summary TEXT NOT NULL DEFAULT '',
+  body TEXT NOT NULL DEFAULT '',
+  quote TEXT NOT NULL DEFAULT '',
+  quote_name TEXT NOT NULL DEFAULT '',
+  quote_role TEXT NOT NULL DEFAULT '',
+  published INTEGER NOT NULL DEFAULT 1,
+  featured INTEGER NOT NULL DEFAULT 0,
+  sort INTEGER NOT NULL DEFAULT 0,
+  published_at TEXT NOT NULL DEFAULT (datetime('now')),
+  meta_title TEXT NOT NULL DEFAULT '',
+  meta_description TEXT NOT NULL DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS client_accounts (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  organisation TEXT NOT NULL,
+  contact_name TEXT NOT NULL DEFAULT '',
+  email TEXT NOT NULL UNIQUE,
+  password_hash TEXT NOT NULL DEFAULT '',
+  products TEXT NOT NULL DEFAULT '[]',
+  notes TEXT NOT NULL DEFAULT '',
+  active INTEGER NOT NULL DEFAULT 1,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  last_login_at TEXT
+);
+CREATE TABLE IF NOT EXISTS downloads (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  title TEXT NOT NULL,
+  description TEXT NOT NULL DEFAULT '',
+  kind TEXT NOT NULL DEFAULT 'manual',
+  product TEXT NOT NULL DEFAULT '',
+  version TEXT NOT NULL DEFAULT '',
+  file_url TEXT NOT NULL DEFAULT '',
+  released_at TEXT NOT NULL DEFAULT (datetime('now')),
+  published INTEGER NOT NULL DEFAULT 1,
+  sort INTEGER NOT NULL DEFAULT 0
+);
 CREATE INDEX IF NOT EXISTS idx_enquiries_status ON enquiries(status);
+CREATE INDEX IF NOT EXISTS idx_demo_status ON demo_requests(status);
 CREATE INDEX IF NOT EXISTS idx_products_status ON products(status);
 `;
 db.exec(schema);
@@ -239,6 +313,8 @@ const JSON_COLS = {
   products: ['images', 'key_facts', 'courses', 'highlights', 'tables', 'lists', 'specs', 'included', 'faqs'],
   solutions: ['bullets', 'typical_work', 'benefits', 'modules'],
   industries: ['bullets', 'challenges'],
+  case_studies: ['images', 'courses', 'results'],
+  client_accounts: ['products'],
 };
 
 function parseRow(table, row) {

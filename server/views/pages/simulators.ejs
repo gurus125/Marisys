@@ -1,0 +1,51 @@
+<%- include('../partials/head') %>
+<%- include('../partials/banner', { crumbs: [{ label: 'Products', href: '/products' }, { label: 'Simulator range' }], title: 'The simulator range, compared', lead: 'One platform, one classroom set-up, one way of working for instructors. This page says plainly which simulators are available today and which are still being built.', image: '', actions: '<a class="btn btn-primary" href="/demo">Book a demonstration</a><a class="btn btn-ghost" href="/solutions/simulation-and-training">About the platform</a>' }) %>
+<% const st = { available: ['Available now', ''], development: ['In development', 'dev'], planned: ['Planned', 'soon'] }; %>
+<section class="section">
+  <div class="wrap">
+    <div class="head rv"><span class="kicker">At a glance</span><h2>Which simulator serves which course</h2><p>Every simulator in the range shares the classroom server, instructor station, scenario editor, ship models and records system.</p></div>
+    <div class="table-scroll rv">
+      <table class="lib">
+        <thead><tr><th>Simulator</th><th>Type</th><th>Courses</th><th>IMO model course</th><th>Stations</th><th>Status</th></tr></thead>
+        <tbody><% range.forEach(r => { const s = st[r.status] || st.planned; %>
+          <tr><td><% if (r.link) { %><a href="<%= r.link %>"><%= r.name %></a><% } else { %><%= r.name %><% } %></td><td><%= r.type %></td><td><%= r.courses %></td><td><%= r.imo %></td><td><%= r.stations %></td><td><span class="status <%= s[1] %>" style="font-size:12.5px;font-weight:600;color:<%= s[1] === '' ? '#0f7a4f' : s[1] === 'dev' ? 'var(--sea)' : '#8a5a00' %>"><%= s[0] %></span></td></tr>
+        <% }) %></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section class="section mist">
+  <div class="wrap">
+    <div class="head rv"><span class="kicker">In detail</span><h2>What each one covers</h2></div>
+    <div class="grid-3"><% range.forEach((r, i) => { const s = st[r.status] || st.planned; %>
+      <div class="card rv rv-d<%= (i % 3) + 1 %>" style="<%= r.status === 'available' ? 'border-color:var(--sea);box-shadow:0 20px 40px -28px rgba(15,111,184,.5)' : '' %>">
+        <span class="kicker" style="color:<%= s[1] === '' ? '#0f7a4f' : s[1] === 'dev' ? 'var(--sea)' : '#8a5a00' %>"><%= s[0] %></span>
+        <h3 style="margin-top:10px"><%= r.name %></h3>
+        <p><%= r.courses %></p>
+        <p class="note" style="margin-top:8px"><%= r.imo %></p>
+        <ul><% (r.covers || []).forEach(c => { %><li><%= c %></li><% }) %></ul>
+        <% if (r.link) { %><a class="link-arrow" href="<%= r.link %>" style="margin-top:18px">Product page <%- icon('arrow') %></a><% } else { %><a class="link-arrow" href="/contact?topic=A+product" style="margin-top:18px">Ask about availability <%- icon('arrow') %></a><% } %>
+      </div>
+    <% }) %></div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap two-col">
+    <div class="prose rv">
+      <h3 style="margin-top:0">How to read this page</h3>
+      <p><b>Available now</b> means the simulator is installed and in use on real courses, and we can demonstrate it on your PCs this month. <b>In development</b> means it is being built on the same platform and we can show the current state and discuss a pilot. <b>Planned</b> means it is on the roadmap and not yet started; tell us if it matters to you and it will influence the order.</p>
+      <p>We keep this page honest. If a simulator is not marked available, it is not for sale yet.</p>
+    </div>
+    <div class="rv rv-d1">
+      <h3 class="h3-sm">Shared by every simulator</h3>
+      <ul class="box-list">
+        <li><b>Classroom server and instructor station</b><span>One PC runs the class; every trainee PC connects over your network</span></li>
+        <li><b>Exercise library and scenario editor</b><span>Exercises written to the syllabus, plus your own scenarios</span></li>
+        <li><b>Records, replay and marking</b><span>Every exercise kept, marked against your tolerances, replayed for debrief</span></li>
+        <li><b>Manuals and training</b><span>Operating, teaching and study manuals, with set-up at your institute</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<%- include('../partials/cta', { title: 'See the RA-301X working', text: 'The available simulator, demonstrated on your own classroom PCs or online.', label: 'Book a demo', href: '/demo', mist: true }) %>
+<%- include('../partials/foot') %>

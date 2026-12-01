@@ -1,0 +1,9 @@
+<a class="post rv rv-d<%= (i % 3) + 1 %>" href="/case-studies/<%= c.slug %>">
+  <%- include('pic', { src: c.cover_image, alt: '', iconName: 'school', cls: '' }) %>
+  <div class="body">
+    <div class="meta"><span><%= c.product || 'Installation' %></span><% if (c.location) { %><time><%= c.location %></time><% } %></div>
+    <h3><%= c.title %></h3><p><%= c.summary %></p>
+    <% if (c.seats) { %><p class="note" style="margin-top:10px"><b><%= c.seats %></b> seats<%= c.installed_on ? ' · installed ' + c.installed_on : '' %></p><% } %>
+    <span class="link-arrow">Read the case study <%- icon('arrow') %></span>
+  </div>
+</a>

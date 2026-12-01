@@ -61,6 +61,7 @@ if (db.prepare('SELECT COUNT(*) c FROM users').get().c === 0 || db.prepare('SELE
 
 const PORT = Number(process.env.PORT || 3000);
 if (require.main === module) {
+  require('./lib/backup').schedule();
   app.listen(PORT, () => console.log(`Marisys website running at http://localhost:${PORT}  (admin: /admin)`));
 }
 module.exports = app;

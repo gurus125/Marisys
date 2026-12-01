@@ -1,0 +1,47 @@
+<%- include('../partials/head') %>
+<%- include('../partials/banner', { crumbs: [{ label: 'Products', href: '/products' }, { label: 'Book a demonstration' }], title: 'Book a demonstration', lead: settings.demo_intro, image: '' }) %>
+<section class="section mist">
+  <div class="wrap contact-grid">
+    <div>
+      <h3 class="h3-sm rv">How a demonstration works</h3>
+      <div class="next-steps rv">
+        <div class="ns"><i>01</i><div><b>Choose online or on site</b><span>Online takes about 45 minutes over a video call. On site, we bring the software to your classroom and run it on your PCs.</span></div></div>
+        <div class="ns"><i>02</i><div><b>Pick two dates that suit you</b><span>We confirm one of them within <%= settings.reply_time || 'two working days' %>.</span></div></div>
+        <div class="ns"><i>03</i><div><b>See it on a real exercise</b><span>We run an exercise from your course, show the instructor station, and answer questions from your instructors.</span></div></div>
+        <div class="ns"><i>04</i><div><b>Get a proposal</b><span>A written quote for your number of seats, with installation and training included.</span></div></div>
+      </div>
+      <div class="hours rv" style="margin-top:28px"><b>What to have ready</b>Your classroom size, the courses you run, and whether your PCs run Windows with Chrome or Edge. Nothing needs to be installed before an online demo.</div>
+      <% if (products.length) { %>
+      <h3 class="h3-sm rv" style="margin-top:34px">Products you can see</h3>
+      <ul class="side-list rv"><% products.forEach(p => { %><li><a href="/products/<%= p.slug %>"><%- icon('simulator') %><%= p.name %></a></li><% }) %></ul>
+      <% } %>
+    </div>
+    <form class="enquiry rv" id="demo-form" novalidate>
+      <h3>Request a demonstration</h3>
+      <div><label for="d-name">Your name</label><input id="d-name" name="name" autocomplete="name" required></div>
+      <div><label for="d-org">Institute or company</label><input id="d-org" name="organisation" autocomplete="organization"></div>
+      <div><label for="d-email">Email</label><input id="d-email" name="email" type="email" autocomplete="email" required></div>
+      <div><label for="d-phone">Phone or WhatsApp</label><input id="d-phone" name="phone" type="tel" autocomplete="tel"></div>
+      <div><label for="d-type">You are</label><select id="d-type" name="org_type"><% ['A training institute', 'A maritime academy or university', 'A shipping company', 'A port or terminal', 'Other'].forEach(o => { %><option><%= o %></option><% }) %></select></div>
+      <div><label for="d-product">Product</label><select id="d-product" name="product"><% products.forEach(p => { %><option <%= prefill.product === p.name ? 'selected' : '' %>><%= p.name %></option><% }) %><option <%= !prefill.product ? '' : '' %>>Not sure yet / the whole range</option></select></div>
+      <div class="full"><label>Where</label>
+        <div style="display:flex;gap:18px;flex-wrap:wrap;font-weight:500;font-size:14.5px">
+          <label style="display:flex;align-items:center;gap:8px;font-weight:500;margin:0"><input type="radio" name="mode" value="online" checked style="width:auto"> Online, over a video call</label>
+          <label style="display:flex;align-items:center;gap:8px;font-weight:500;margin:0"><input type="radio" name="mode" value="onsite" style="width:auto"> On site, at your premises</label>
+        </div></div>
+      <div id="d-city-wrap" style="display:none"><label for="d-city">City</label><input id="d-city" name="city" placeholder="Where is your classroom?"></div>
+      <div><label for="d-seats">Trainee seats you plan</label><select id="d-seats" name="seats"><% ['1 to 5', '6 to 10', '11 to 20', 'More than 20', 'Not decided'].forEach(o => { %><option><%= o %></option><% }) %></select></div>
+      <div class="full"><label for="d-courses">Courses you teach or plan to teach</label><input id="d-courses" name="courses" placeholder="e.g. ROC, ARPA, RANSCO, ECDIS"></div>
+      <div><label for="d-date1">Preferred date</label><input id="d-date1" name="date_1" type="date" min="<%= minDate %>" required></div>
+      <div><label for="d-date2">Second choice</label><input id="d-date2" name="date_2" type="date" min="<%= minDate %>"></div>
+      <div class="full"><label for="d-time">Time of day</label><select id="d-time" name="time_slot"><% ['Morning (10:00 to 13:00 IST)', 'Afternoon (14:00 to 17:00 IST)', 'Any time'].forEach(o => { %><option><%= o %></option><% }) %></select></div>
+      <div class="full"><label for="d-msg">Anything else</label><textarea id="d-msg" name="message" placeholder="Questions you want answered, or a specific exercise you would like to see"></textarea></div>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-dark" type="submit">Request the demo</button>
+      <span class="form-note">We confirm within <%= settings.reply_time || 'two working days' %>.</span>
+      <div class="err" id="ferr" role="alert"></div>
+      <div class="sent" id="sent" role="status">Thank you. We have your request and will confirm a date soon.</div>
+    </form>
+  </div>
+</section>
+<%- include('../partials/foot') %>

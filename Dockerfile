@@ -6,4 +6,4 @@ RUN npm ci --omit=dev
 COPY . .
 RUN mkdir -p data public/uploads
 EXPOSE 3000
-CMD ["node", "server/index.js"]
+CMD ["node", "--disable-warning=ExperimentalWarning", "server/index.js"]

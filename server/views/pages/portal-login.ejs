@@ -1,0 +1,24 @@
+<%- include('../partials/head') %>
+<%- include('../partials/banner', { crumbs: [{ label: 'Client area' }], title: 'Client area', lead: settings.portal_intro, image: '' }) %>
+<section class="section mist">
+  <div class="wrap contact-grid">
+    <div>
+      <h3 class="h3-sm rv">What you will find</h3>
+      <div class="next-steps rv">
+        <div class="ns"><i>01</i><div><b>Manuals</b><span>Operating, teaching and study manuals for your products, always the latest edition.</span></div></div>
+        <div class="ns"><i>02</i><div><b>Software updates</b><span>Installers and update packages, with instructions.</span></div></div>
+        <div class="ns"><i>03</i><div><b>Release notes</b><span>What changed in each version and why.</span></div></div>
+      </div>
+      <div class="hours rv" style="margin-top:28px"><b>No account yet?</b>Accounts are created for each institute or company when a product is installed. <a href="/contact?topic=Something+else">Ask us</a> if yours is missing.</div>
+    </div>
+    <form class="enquiry rv" method="post" action="/portal/login" style="grid-template-columns:1fr">
+      <h3>Sign in</h3>
+      <% if (error) { %><div class="err" style="display:block"><%= error %></div><% } %>
+      <div><label for="p-email">Email</label><input id="p-email" name="email" type="email" autocomplete="username" required></div>
+      <div><label for="p-pass">Password</label><input id="p-pass" name="password" type="password" autocomplete="current-password" required></div>
+      <button class="btn btn-dark" type="submit">Sign in</button>
+      <span class="form-note">Forgotten your password? <a href="/contact?topic=Something+else">Contact us</a> and we will reset it.</span>
+    </form>
+  </div>
+</section>
+<%- include('../partials/foot') %>

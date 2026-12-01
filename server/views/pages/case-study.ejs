@@ -1,0 +1,44 @@
+<%- include('../partials/head') %>
+<%- include('../partials/banner', { crumbs: [{ label: 'Case studies', href: '/case-studies' }, { label: cs.client_name || cs.title }], title: cs.title, lead: cs.summary, image: cs.cover_image }) %>
+<section class="section">
+  <div class="wrap two-col">
+    <div>
+      <% if (cs.images.length) { %>
+      <div class="gallery rv">
+        <div class="main" id="gmain" role="img" aria-label="<%= cs.images[0].caption %>" data-index="0"><img src="<%= cs.images[0].url %>" alt="<%= cs.images[0].caption %>" data-fallback-hide="1"></div>
+        <% if (cs.images.length > 1) { %><div class="thumbs"><% cs.images.forEach((im, i) => { %><button type="button" aria-pressed="<%= i === 0 %>" data-index="<%= i %>" data-src="<%= im.url %>" data-cap="<%= im.caption %>" aria-label="<%= im.caption %>"><img src="<%= im.url %>" alt="" loading="lazy" data-fallback-hide="1"></button><% }) %></div><% } %>
+        <p class="caption" id="gcap"><%= cs.images[0].caption %></p>
+      </div>
+      <% } %>
+      <div class="prose rv" style="margin-top:<%= cs.images.length ? '36px' : '0' %>"><%- md(cs.body) %></div>
+      <% if (cs.results.length) { %>
+      <h3 class="h3-sm rv" style="margin-top:40px">What changed</h3>
+      <ul class="ticks rv"><% cs.results.forEach(r => { %><li><%= r %></li><% }) %></ul>
+      <% } %>
+      <% if (cs.quote) { %>
+      <div class="quote rv" style="margin-top:40px;background:var(--ink);border-color:var(--ink)"><p><%= cs.quote %></p><div class="who"><i><%= (cs.quote_name || '?').charAt(0) %></i><div><b><%= cs.quote_name %></b><span><%= [cs.quote_role, cs.client_name].filter(Boolean).join(', ') %></span></div></div></div>
+      <% } %>
+    </div>
+    <aside class="sticky">
+      <div class="card" style="padding:22px">
+        <% if (cs.client_logo) { %><img src="<%= cs.client_logo %>" alt="<%= cs.client_name %>" style="max-height:56px;width:auto;margin-bottom:14px" data-fallback-hide="1"><% } %>
+        <div class="kv" style="display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:14px">
+          <% if (cs.client_name) { %><b style="color:var(--muted)">Client</b><span><%= cs.client_name %></span><% } %>
+          <% if (cs.location) { %><b style="color:var(--muted)">Location</b><span><%= cs.location %></span><% } %>
+          <% if (cs.product) { %><b style="color:var(--muted)">Product</b><span><% if (product) { %><a href="/products/<%= product.slug %>"><%= product.name %></a><% } else { %><%= cs.product %><% } %></span><% } %>
+          <% if (cs.seats) { %><b style="color:var(--muted)">Seats</b><span><%= cs.seats %></span><% } %>
+          <% if (cs.installed_on) { %><b style="color:var(--muted)">Installed</b><span><%= cs.installed_on %></span><% } %>
+        </div>
+        <% if (cs.courses.length) { %><h5 style="font:600 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--sea);margin:20px 0 10px">Courses taught on it</h5><ul style="margin:0;padding-left:18px;font-size:14.5px;color:var(--body-text);display:grid;gap:5px"><% cs.courses.forEach(c => { %><li><%= c %></li><% }) %></ul><% } %>
+      </div>
+      <p style="margin-top:16px"><a class="btn btn-dark" href="/demo<%= product ? '?product=' + encodeURIComponent(product.name) : '' %>" style="width:100%;justify-content:center">Book a demonstration</a></p>
+    </aside>
+  </div>
+</section>
+<% if (others.length) { %>
+<section class="section mist">
+  <div class="wrap"><div class="head row rv"><div><span class="kicker">More</span><h2>Other installations</h2></div><a class="link-arrow" href="/case-studies">All case studies <%- icon('arrow') %></a></div>
+  <div class="posts"><% others.forEach((c, i) => { %><%- include('../partials/case-card', { c, i }) %><% }) %></div></div>
+</section>
+<% } %>
+<%- include('../partials/foot') %>

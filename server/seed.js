@@ -51,7 +51,9 @@ if (count('users') === 0) {
 }
 
 // ------------------------------------------------------------------ settings
-if (count('settings') === 0) {
+{
+  // Settings: any key that is missing is added (so new keys reach existing databases).
+  const existing = new Set(db.prepare('SELECT key FROM settings').all().map(r => r.key));
   const s = {
     site_name: 'Marisys',
     site_tagline: 'Marine Technology',
@@ -81,25 +83,37 @@ if (count('settings') === 0) {
     show_testimonials: '1',
     show_clients: '1',
     newsletter_enabled: '1',
+    show_case_studies: '1',
+    notify_email: '',
+    notify_whatsapp_to: '',
+    notify_webhook_url: '',
+    og_image: '',
+    google_site_verification: '',
+    portal_enabled: '1',
+    portal_intro: 'Manuals, software updates and release notes for the Marisys products your organisation owns. Sign in with the account we gave you.',
+    demo_intro: 'See a Marisys product working on your own PCs or online. Tell us when suits you and we will confirm within two working days.',
   };
-  for (const [k, v] of Object.entries(s)) setSetting(k, v);
+  for (const [k, v] of Object.entries(s)) if (!existing.has(k)) setSetting(k, v);
 }
 
 // ------------------------------------------------------------------ content blocks
-if (count('blocks') === 0) {
-  setBlock('glance', 'Home: the strip under the hero', [
+{
+  // Blocks: any block that is missing is added.
+  const have = new Set(db.prepare('SELECT key FROM blocks').all().map(r => r.key));
+  const setBlockIfMissing = (k, t, d) => { if (!have.has(k)) setBlock(k, t, d); };
+  setBlockIfMissing('glance', 'Home: the strip under the hero', [
     { icon: 'shield', title: 'Standards first', text: 'Designed around IMO, STCW and IEC requirements.' },
     { icon: 'monitor', title: 'Everyday hardware', text: 'Software that runs on the PCs you already have.' },
     { icon: 'check', title: 'Tested in depth', text: 'Automated tests on every release of our software.' },
     { icon: 'pin', title: 'Made in India', text: 'Designed, built and supported in India.' },
   ]);
-  setBlock('stats', 'Home: numbers', [
+  setBlockIfMissing('stats', 'Home: numbers', [
     { value: '39', suffix: '', label: 'Marked exercises in RA-301X' },
     { value: '80', suffix: '+', label: 'Targets tracked at once' },
     { value: '8', suffix: '', label: 'Standards we design to' },
     { value: '100', suffix: '%', label: 'Designed and built in India' },
   ]);
-  setBlock('why', 'Home: why Marisys', [
+  setBlockIfMissing('why', 'Home: why Marisys', [
     { icon: 'book', title: 'Built from the course or the operation', text: 'We start from what people must learn or do, and design the technology to fit it, not the other way round.' },
     { icon: 'shield', title: 'Grounded in the standards', text: 'IMO resolutions, the STCW Code and IEC standards shape what we build and how we check it.' },
     { icon: 'check', title: 'Checked, not guessed', text: 'Calculations are tested against worked examples and published data before anything reaches you.' },
@@ -107,7 +121,7 @@ if (count('blocks') === 0) {
     { icon: 'doc', title: 'Properly documented', text: 'Full manuals for the people who use, teach with and look after what we deliver.' },
     { icon: 'refresh', title: 'Support that lasts', text: 'We install, train your people and stay with you, with updates as standards and needs change.' },
   ]);
-  setBlock('standards', 'Home: standards and frameworks', [
+  setBlockIfMissing('standards', 'Home: standards and frameworks', [
     { title: 'STCW Convention and Code', text: 'Training, certification and watchkeeping' },
     { title: 'IMO Model Courses', text: 'Course structure and outcomes' },
     { title: 'COLREGs', text: 'Preventing collisions at sea' },
@@ -119,13 +133,13 @@ if (count('blocks') === 0) {
     { title: 'ISM Code', text: 'Safe management of ships' },
     { title: 'IMO e-Navigation', text: 'Data and display harmonisation' },
   ]);
-  setBlock('process', 'Home: how we work', [
+  setBlockIfMissing('process', 'Home: how we work', [
     { title: 'Understand', text: 'We learn your work first: the course, the vessel or the operation, the people involved and the rules that apply.' },
     { title: 'Design', text: 'We agree in writing what will be built, how it will be checked and when, and what it will cost.' },
     { title: 'Build and test', text: 'We build in stages you can see and try, and test each stage against what was agreed.' },
     { title: 'Deliver and support', text: 'We install, hand over with training and documentation, and stay with you after.' },
   ]);
-  setBlock('tech', 'Solutions: how we build', [
+  setBlockIfMissing('tech', 'Solutions: how we build', [
     { icon: 'globe', title: 'Web technology', text: 'Modern browser-based software that runs on any up-to-date PC, with nothing to install on each machine.' },
     { icon: 'offline', title: 'Works offline', text: 'Systems that keep working on a local network or on board, without depending on an internet connection.' },
     { icon: 'db', title: 'Safe records', text: 'Records kept in more than one place, with backups and exports, so nothing is lost when a PC fails.' },
@@ -133,12 +147,12 @@ if (count('blocks') === 0) {
     { icon: 'check', title: 'Automated testing', text: 'Hundreds of automated checks run on each release, from calculations to the screens.' },
     { icon: 'doc', title: 'Documentation', text: 'Manuals written for each kind of user, kept up to date with the software.' },
   ]);
-  setBlock('engage', 'Solutions: ways to work with us', [
+  setBlockIfMissing('engage', 'Solutions: ways to work with us', [
     { label: 'Products', title: 'Ready to use', text: 'Our own products, ready to install and use, with set-up and training included.', points: ['Fixed scope and price', 'Quick to start', 'Updates included'], link: '/products', link_text: 'See products', highlight: false },
     { label: 'Custom projects', title: 'Built for you', text: 'A system designed and built around your organisation, from requirements to handover.', points: ['Agreed scope and stages', 'You see progress as it is built', 'Full documentation'], link: '/contact?topic=A+custom+project', link_text: 'Discuss a project', highlight: true },
     { label: 'Partnership', title: 'Long term', text: 'Ongoing support and development, as your courses, fleet or operation grow.', points: ['Support when you need it', 'Improvements over time', 'One team that knows your system'], link: '/contact', link_text: 'Talk to us', highlight: false },
   ]);
-  setBlock('values', 'About: what we value', [
+  setBlockIfMissing('values', 'About: what we value', [
     { title: 'Built around real work', text: 'We design from the course, the vessel or the operation, not from a list of features.' },
     { title: 'Checked, not guessed', text: 'We test what we build against published standards, data and worked examples.' },
     { title: 'Honest about limits', text: 'We say clearly what our products do and do not do, so you can rely on them.' },
@@ -146,32 +160,39 @@ if (count('blocks') === 0) {
     { title: 'Documented in full', text: 'Every product comes with manuals written for the people who use it.' },
     { title: 'Here after delivery', text: 'We install, train and support what we deliver, and improve it with you.' },
   ]);
-  setBlock('mission', 'About: mission and vision', [
+  setBlockIfMissing('mission', 'About: mission and vision', [
     { icon: 'target', title: 'Our mission', text: 'To make the training and the tools of the maritime industry better, so that seafarers are better prepared and ships are run more safely.' },
     { icon: 'eye', title: 'Our vision', text: 'Marine technology designed and built in India, used by institutes, shipping companies and ports at home and abroad.' },
   ]);
-  setBlock('story', 'About: our story', [
+  setBlockIfMissing('story', 'About: our story', [
     { text: 'Much of the technology used in maritime training and operations is expensive, closed and hard to adapt. Institutes wait years to upgrade, and companies make do with tools that were never designed for the way they work.' },
     { text: 'Marisys was started to change that. We combine maritime knowledge with modern software engineering to build systems that are accurate, practical to run and made to fit the people who use them: simulators for the training room, software for the office and the fleet, and systems for the port.' },
     { text: 'Our first product, the ClosePoint RA-301X radar and ARPA simulator, shows how we work: built around the course it serves, checked against the standards and textbooks, used on real courses alongside working instructors, and documented in full for the people who use it, teach with it and look after it.' },
   ]);
-  setBlock('buying', 'Products: from first look to first use', [
+  setBlockIfMissing('buying', 'Products: from first look to first use', [
     { title: 'Demonstration', text: 'See the product working, online or at your premises.' },
     { title: 'Proposal', text: 'A written quote for your number of stations and needs.' },
     { title: 'Installation', text: 'We set it up on your computers and network.' },
     { title: 'Training', text: 'Your people learn to use and look after it.' },
     { title: 'Support', text: 'Help and updates once it is in use.' },
   ]);
-  setBlock('standard_included', 'Products: what comes as standard', [
+  setBlockIfMissing('standard_included', 'Products: what comes as standard', [
     { icon: 'tool', title: 'Installation', text: 'Set up on your own computers and network by our team.' },
     { icon: 'user', title: 'Training', text: 'Hands-on familiarisation for the people who will use it.' },
     { icon: 'doc', title: 'Manuals', text: 'Full documentation for users, instructors and administrators.' },
     { icon: 'refresh', title: 'Updates and support', text: 'Improvements and help when you need it.' },
   ]);
-  setBlock('next_steps', 'Contact: what happens next', [
+  setBlockIfMissing('next_steps', 'Contact: what happens next', [
     { title: 'We read your message', text: 'and reply within two working days.' },
     { title: 'We arrange a call', text: 'to understand what you need.' },
     { title: 'We send a proposal', text: 'or arrange a demonstration.' },
+  ]);
+  setBlockIfMissing('simulator_range', 'Simulators: the range compared', [
+    { name: 'ClosePoint RA-301X', type: 'Radar and ARPA', courses: 'Radar observer (ROC); Radar navigation, operational and management level', imo: 'IMO Model Courses 1.07 and 1.08', covers: ['Radar set-up and controls', 'ARPA acquisition, vectors, CPA and TCPA', 'Trial manoeuvre', 'Manual plotting', 'Parallel indexing and radar navigation', 'Collision avoidance in restricted visibility'], stations: 'Instructor station plus any number of trainee PCs', status: 'available', link: '/products/ra-301x' },
+    { name: 'ECDIS trainer', type: 'ECDIS', courses: 'ECDIS generic; type-specific familiarisation', imo: 'IMO Model Course 1.27', covers: ['Chart handling and updates', 'Route planning and monitoring', 'Safety settings and alarms', 'Sensors and their failures', 'Voyage recording'], stations: 'Instructor station plus trainee PCs', status: 'development', link: '' },
+    { name: 'Bridge and ship handling', type: 'Bridge', courses: 'Bridge team and resource management; ship handling', imo: 'IMO Model Courses 1.22 and 1.39', covers: ['Full bridge with radar, ECDIS and conning', 'Ship handling in ports and channels', 'Bridge team exercises', 'Emergency and blackout scenarios'], stations: 'Bridge room with projection; part-task PCs', status: 'development', link: '' },
+    { name: 'GMDSS trainer', type: 'Communications', courses: 'GMDSS general and restricted operator', imo: 'IMO Model Courses 1.25 and 1.26', covers: ['DSC on VHF, MF and HF', 'Distress, urgency and safety traffic', 'Inmarsat and NAVTEX', 'EPIRB and SART procedures'], stations: 'Instructor station plus trainee PCs', status: 'planned', link: '' },
+    { name: 'Engine room', type: 'Engineering', courses: 'Engine room resource management; machinery operation', imo: 'IMO Model Course 2.07', covers: ['Main engine and auxiliaries', 'Alarms and fault finding', 'Start-up, manoeuvring and shutdown', 'Team exercises'], stations: 'Instructor station plus trainee PCs', status: 'planned', link: '' },
   ]);
 }
 

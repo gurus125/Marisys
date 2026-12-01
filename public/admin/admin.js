@@ -120,6 +120,30 @@
     clients: { title: 'Clients and partners', single: 'Client', desc: 'Logos shown on the home page.', columns: [{ key: 'logo', label: '', type: 'thumb' }, { key: 'name', label: 'Name' }, { key: 'published', label: 'Published', type: 'bool' }],
       fields: [{ key: 'name', label: 'Name', type: 'text', required: true }, { key: 'logo', label: 'Logo', type: 'image' }, { key: 'url', label: 'Website', type: 'text' }], aside: [{ key: 'published', label: 'Published', type: 'check' }, { key: 'sort', label: 'Order', type: 'number' }], defaults: { published: 1, sort: 10 } },
     subscribers: { title: 'Subscribers', single: 'Subscriber', desc: 'Email addresses from the footer form.', columns: [{ key: 'email', label: 'Email' }, { key: 'created_at', label: 'Added', type: 'date' }], fields: [{ key: 'email', label: 'Email', type: 'text', required: true }], aside: [], defaults: {} },
+    case_studies: {
+      title: 'Case studies', single: 'Case study', desc: 'One page per installation: who, where, how many seats, what they teach on it. Shown on the home page, the product page and /case-studies.',
+      columns: [{ key: 'cover_image', label: '', type: 'thumb' }, { key: 'title', label: 'Title' }, { key: 'client_name', label: 'Client' }, { key: 'product', label: 'Product' }, { key: 'featured', label: 'Featured', type: 'bool' }, { key: 'published', label: 'Published', type: 'bool' }],
+      fields: [
+        { key: 'title', label: 'Title', type: 'text', required: true }, { key: 'slug', label: 'Slug', type: 'slug', from: 'title', row: 2 }, { key: 'product', label: 'Product', type: 'product', row: 2 },
+        { key: 'client_name', label: 'Client (institute or company)', type: 'text', row: 3 }, { key: 'location', label: 'Location', type: 'text', row: 3 }, { key: 'installed_on', label: 'Installed (e.g. March 2026)', type: 'text', row: 3 },
+        { key: 'seats', label: 'Seats', type: 'text', row: 2 }, { key: 'client_logo', label: 'Client logo', type: 'image', row: 2 },
+        { key: 'cover_image', label: 'Cover picture', type: 'image' },
+        { key: 'images', label: 'Gallery', type: 'items', fields: [{ key: 'url', label: 'Picture', type: 'image' }, { key: 'caption', label: 'Caption', type: 'text' }] },
+        { key: 'summary', label: 'Summary (cards and search engines)', type: 'textarea' }, { key: 'body', label: 'The story', type: 'markdown' },
+        { key: 'courses', label: 'Courses taught on it (one per line)', type: 'lines', row: 2 }, { key: 'results', label: 'What changed (one per line)', type: 'lines', row: 2 },
+        { section: 'Quote' }, { key: 'quote', label: 'Quote', type: 'textarea' }, { key: 'quote_name', label: 'Who said it', type: 'text', row: 2 }, { key: 'quote_role', label: 'Their role', type: 'text', row: 2 },
+        { section: 'Search engines' }, { key: 'meta_title', label: 'Page title', type: 'text' }, { key: 'meta_description', label: 'Page description', type: 'textarea' },
+      ], aside: [{ key: 'published', label: 'Published', type: 'check' }, { key: 'featured', label: 'Featured (shown first)', type: 'check' }, { key: 'sort', label: 'Order', type: 'number' }, { key: 'published_at', label: 'Date (YYYY-MM-DD)', type: 'text' }], defaults: { published: 1, featured: 0, sort: 10, published_at: new Date().toISOString().slice(0, 10) } },
+    client_accounts: {
+      title: 'Client accounts', single: 'Client account', desc: 'Logins for the client area (/portal). Each account sees the downloads for the products ticked here.',
+      columns: [{ key: 'organisation', label: 'Organisation' }, { key: 'contact_name', label: 'Contact' }, { key: 'email', label: 'Email' }, { key: 'active', label: 'Active', type: 'bool' }, { key: 'last_login_at', label: 'Last sign-in', type: 'date' }],
+      fields: [{ key: 'organisation', label: 'Organisation', type: 'text', required: true, row: 2 }, { key: 'contact_name', label: 'Contact name', type: 'text', row: 2 }, { key: 'email', label: 'Email (used to sign in)', type: 'text', required: true, row: 2 }, { key: 'password', label: 'Password', type: 'password', hint: '(at least 8 characters; leave blank to keep the current one)', row: 2 }, { key: 'products', label: 'Products they own', type: 'products' }, { key: 'notes', label: 'Internal notes', type: 'textarea' }],
+      aside: [{ key: 'active', label: 'Active (can sign in)', type: 'check' }], defaults: { active: 1, products: [] } },
+    downloads: {
+      title: 'Downloads', single: 'Download', desc: 'Files in the client area: manuals, software updates, release notes. Leave the product empty to show a file to every client.',
+      columns: [{ key: 'title', label: 'Title' }, { key: 'kind', label: 'Kind' }, { key: 'product', label: 'Product' }, { key: 'version', label: 'Version' }, { key: 'released_at', label: 'Released', type: 'date' }, { key: 'published', label: 'Published', type: 'bool' }],
+      fields: [{ key: 'title', label: 'Title', type: 'text', required: true, row: 2 }, { key: 'version', label: 'Version', type: 'text', row: 2 }, { key: 'kind', label: 'Kind', type: 'select', options: [['manual', 'Manual'], ['software', 'Software or update'], ['notes', 'Release notes'], ['other', 'Other']], row: 2 }, { key: 'product', label: 'Product', type: 'product', row: 2 }, { key: 'file_url', label: 'File', type: 'image', accept: 'document' }, { key: 'description', label: 'Description', type: 'textarea' }],
+      aside: [{ key: 'published', label: 'Published', type: 'check' }, { key: 'released_at', label: 'Released (YYYY-MM-DD)', type: 'text' }, { key: 'sort', label: 'Order', type: 'number' }], defaults: { published: 1, kind: 'manual', sort: 10, released_at: new Date().toISOString().slice(0, 10) } },
   };
 
   // Content blocks: lists of items that make up fixed sections of the site.
@@ -140,11 +164,14 @@
   };
 
   var SETTINGS = [
-    { section: 'Site', fields: [['site_name', 'Site name'], ['site_tagline', 'Tagline (under the logo)'], ['site_description', 'Description for search engines', 'textarea'], ['seo_title_suffix', 'Page title suffix'], ['analytics_id', 'Google Analytics ID (optional)'], ['footer_note', 'Footer text', 'textarea']] },
+    { section: 'Site', fields: [['site_name', 'Site name'], ['site_tagline', 'Tagline (under the logo)'], ['site_description', 'Description for search engines', 'textarea'], ['seo_title_suffix', 'Page title suffix'], ['footer_note', 'Footer text', 'textarea']] },
+    { section: 'Search engines and sharing', fields: [['og_image', 'Default picture when a page is shared (1200 × 630 works best)', 'image'], ['google_site_verification', 'Google Search Console verification code (the content of the meta tag)'], ['analytics_id', 'Google Analytics ID (optional, e.g. G-XXXXXXX)']] },
+    { section: 'Notifications for enquiries and demo requests', fields: [['notify_email', 'Send an email to (needs SMTP settings in .env)'], ['notify_whatsapp_to', 'Send a WhatsApp message to (digits with country code; needs WHATSAPP_TOKEN and WHATSAPP_PHONE_ID in .env)'], ['notify_webhook_url', 'Also POST to this webhook (Zapier, Make, Slack incoming webhook or your own)']], notify: true },
     { section: 'Home page hero', fields: [['hero_kicker', 'Small heading'], ['hero_title', 'Headline (put *stars* around the coloured words)'], ['hero_lead', 'Lead paragraph', 'textarea'], ['hero_video_url', 'Background video (MP4 link; leave blank for none)', 'image'], ['hero_video_poster', 'Background picture (poster)', 'image']] },
+    { section: 'Demo booking and client area', fields: [['demo_intro', 'Text at the top of the demo booking page', 'textarea'], ['portal_intro', 'Text at the top of the client area sign-in page', 'textarea'], ['portal_enabled', 'Client area is on', 'toggle']] },
     { section: 'Contact details', fields: [['contact_email', 'Email'], ['contact_phone', 'Phone'], ['contact_whatsapp', 'WhatsApp number (digits with country code, e.g. 919876543210)'], ['contact_address', 'Office address', 'textarea'], ['contact_hours', 'Office hours'], ['contact_map_url', 'Map link (Google Maps share link)'], ['contact_map_embed', 'Map embed address (the src of a Google Maps embed iframe)'], ['reply_time', 'Reply time promise (e.g. two working days)']] },
     { section: 'Social links', fields: [['social_linkedin', 'LinkedIn'], ['social_youtube', 'YouTube'], ['social_facebook', 'Facebook'], ['social_instagram', 'Instagram'], ['social_x', 'X (Twitter)']] },
-    { section: 'Sections on or off', fields: [['show_news', 'Show news section and menu link', 'toggle'], ['show_team', 'Show the team on the About page', 'toggle'], ['show_testimonials', 'Show testimonials', 'toggle'], ['show_clients', 'Show client logos', 'toggle'], ['newsletter_enabled', 'Show the newsletter box in the footer', 'toggle']] },
+    { section: 'Sections on or off', fields: [['show_news', 'Show news section and menu link', 'toggle'], ['show_case_studies', 'Show case studies on the home page and in the footer', 'toggle'], ['show_team', 'Show the team on the About page', 'toggle'], ['show_testimonials', 'Show testimonials', 'toggle'], ['show_clients', 'Show client logos', 'toggle'], ['newsletter_enabled', 'Show the newsletter box in the footer', 'toggle']] },
   ];
 
   // ------------------------------------------------------------ login
@@ -165,11 +192,12 @@
 
   // ------------------------------------------------------------ shell and router
   var NAV = [
-    { h: 'Overview' }, { to: '#/dashboard', label: 'Dashboard' }, { to: '#/enquiries', label: 'Enquiries', badge: 'enquiries_new' },
-    { h: 'Catalogue' }, { to: '#/r/products', label: 'Products' }, { to: '#/r/product_categories', label: 'Categories' }, { to: '#/r/solutions', label: 'Solutions' }, { to: '#/r/industries', label: 'Industries' },
+    { h: 'Overview' }, { to: '#/dashboard', label: 'Dashboard' }, { to: '#/enquiries', label: 'Enquiries', badge: 'enquiries_new' }, { to: '#/demos', label: 'Demo requests', badge: 'demos_new' },
+    { h: 'Catalogue' }, { to: '#/r/products', label: 'Products' }, { to: '#/r/product_categories', label: 'Categories' }, { to: '#/r/solutions', label: 'Solutions' }, { to: '#/r/industries', label: 'Industries' }, { to: '#/r/case_studies', label: 'Case studies' },
     { h: 'Content' }, { to: '#/blocks', label: 'Site sections' }, { to: '#/r/news', label: 'News and insights' }, { to: '#/r/pages', label: 'Pages' }, { to: '#/r/faqs', label: 'Questions (FAQ)' },
     { h: 'Company' }, { to: '#/r/team', label: 'Team' }, { to: '#/r/careers', label: 'Careers' }, { to: '#/r/testimonials', label: 'Testimonials' }, { to: '#/r/clients', label: 'Clients and partners' },
-    { h: 'System' }, { to: '#/media', label: 'Media library' }, { to: '#/r/subscribers', label: 'Subscribers' }, { to: '#/settings', label: 'Settings' }, { to: '#/users', label: 'Users' },
+    { h: 'Client area' }, { to: '#/r/client_accounts', label: 'Client accounts' }, { to: '#/r/downloads', label: 'Downloads' },
+    { h: 'System' }, { to: '#/media', label: 'Media library' }, { to: '#/r/subscribers', label: 'Subscribers' }, { to: '#/settings', label: 'Settings' }, { to: '#/users', label: 'Users' }, { to: '#/backups', label: 'Backups' },
   ];
   function shell(content, title, sub, actions) {
     var route = location.hash || '#/dashboard';
@@ -192,6 +220,8 @@
     api('GET', '/dashboard').then(function (d) { state.counts = d.counts; }).catch(function () {}).then(function () {
       if (parts[0] === 'dashboard' || !parts[0]) return viewDashboard();
       if (parts[0] === 'enquiries') return parts[1] ? viewEnquiry(parts[1]) : viewEnquiries();
+      if (parts[0] === 'demos') return parts[1] ? viewDemo(parts[1]) : viewDemos();
+      if (parts[0] === 'backups') return viewBackups();
       if (parts[0] === 'r' && R[parts[1]]) return parts[2] ? viewForm(parts[1], parts[2]) : viewList(parts[1]);
       if (parts[0] === 'blocks') return parts[1] ? viewBlock(parts[1]) : viewBlocks();
       if (parts[0] === 'media') return viewMedia();
@@ -200,7 +230,11 @@
       location.hash = '#/dashboard';
     });
   }
-  window.addEventListener('hashchange', route);
+  var lastHash = location.hash;
+  window.addEventListener('hashchange', function () {
+    if (dirty && !window.confirm('You have unsaved changes. Leave this page and lose them?')) { dirty = false; location.hash = lastHash; setTimeout(function () { dirty = true; }, 50); return; }
+    dirty = false; lastHash = location.hash; route();
+  });
 
   function boot() {
     api('GET', '/meta').then(function (m) { state.meta = m; route(); });
@@ -210,12 +244,13 @@
   function viewDashboard() {
     api('GET', '/dashboard').then(function (d) {
       var c = d.counts;
-      var tiles = [['#/enquiries?status=new', c.enquiries_new, 'New enquiries', true], ['#/enquiries', c.enquiries, 'All enquiries'], ['#/r/products', c.products, 'Products'], ['#/r/solutions', c.solutions, 'Solutions'], ['#/r/industries', c.industries, 'Industries'], ['#/r/news', c.news, 'Articles'], ['#/media', c.media, 'Media files'], ['#/r/subscribers', c.subscribers, 'Subscribers']];
+      var tiles = [['#/enquiries?status=new', c.enquiries_new, 'New enquiries', true], ['#/demos?status=new', c.demos_new, 'New demo requests', true], ['#/enquiries', c.enquiries, 'All enquiries'], ['#/demos', c.demos, 'All demo requests'], ['#/r/products', c.products, 'Products'], ['#/r/case_studies', c.case_studies, 'Case studies'], ['#/r/client_accounts', c.client_accounts, 'Client accounts'], ['#/r/news', c.news, 'Articles'], ['#/media', c.media, 'Media files'], ['#/r/subscribers', c.subscribers, 'Subscribers']];
       var months = d.byMonth.slice().reverse(), max = Math.max.apply(null, months.map(function (m) { return m.c; }).concat([1]));
       var html = '<div class="tiles">' + tiles.map(function (t) { return '<a class="tile' + (t[3] ? ' hl' : '') + '" href="' + t[0] + '"><b>' + t[1] + '</b><span>' + t[2] + '</span></a>'; }).join('') + '</div>' +
         '<div class="form-grid"><div class="card"><h3>Recent enquiries</h3>' + (d.recent.length ? '<div class="table-wrap"><table class="list"><thead><tr><th>From</th><th>About</th><th>Status</th><th>When</th></tr></thead><tbody>' + d.recent.map(function (e) { return '<tr class="clickable" data-href="#/enquiries/' + e.id + '"><td><b>' + h(e.name) + '</b><br><span class="muted">' + h(e.organisation || e.email) + '</span></td><td>' + h(e.topic) + '</td><td><span class="pill ' + e.status + '">' + e.status + '</span></td><td class="muted">' + fmtDate(e.created_at) + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<div class="empty">No enquiries yet. They arrive here when someone uses the contact form.</div>') + '</div>' +
         '<div><div class="card"><h3>Enquiries by month</h3>' + (months.length ? '<div class="bars" style="margin-bottom:22px">' + months.map(function (m) { return '<div style="height:' + Math.round(m.c / max * 100) + '%" title="' + m.c + '"><span>' + m.m.slice(2) + '</span></div>'; }).join('') + '</div>' : '<p class="muted">Nothing yet.</p>') + '</div>' +
-        '<div class="card"><h3>Quick links</h3><p><a href="#/r/products/new">Add a product</a><br><a href="#/r/news/new">Write an article</a><br><a href="#/settings">Edit contact details</a><br><a href="#/blocks">Edit home page sections</a><br><a href="/" target="_blank">Open the website</a></p></div></div></div>';
+        '<div class="card"><h3>Demo requests</h3>' + (d.recentDemos.length ? d.recentDemos.map(function (e) { return '<p style="margin:0 0 10px"><a href="#/demos/' + e.id + '"><b>' + h(e.name) + '</b></a> <span class="pill ' + e.status + '">' + e.status + '</span><br><span class="muted">' + h(e.product || '') + ' · ' + (e.mode === 'onsite' ? 'on site' : 'online') + ' · ' + h(e.date_1) + '</span></p>'; }).join('') : '<p class="muted">None yet.</p>') + '</div>' +
+        '<div class="card"><h3>Quick links</h3><p><a href="#/r/products/new">Add a product</a><br><a href="#/r/case_studies/new">Write a case study</a><br><a href="#/r/news/new">Write an article</a><br><a href="#/settings">Edit contact details</a><br><a href="#/blocks">Edit home page sections</a><br><a href="/" target="_blank">Open the website</a></p></div></div></div>';
       shell(html, 'Dashboard', 'What is happening on the website.');
       bindRows();
     });
@@ -253,6 +288,48 @@
     });
   }
 
+  // ------------------------------------------------------------ demo requests
+  var DEMO_STATUS = ['new', 'contacted', 'scheduled', 'done', 'cancelled'];
+  function viewDemos() {
+    var q = (location.hash.split('?')[1] || ''), params = {}; q.split('&').forEach(function (p) { if (p) params[p.split('=')[0]] = decodeURIComponent(p.split('=')[1] || ''); });
+    var status = params.status || 'all';
+    api('GET', '/demos?status=' + status + (params.q ? '&q=' + encodeURIComponent(params.q) : '')).then(function (j) {
+      var filters = ['all'].concat(DEMO_STATUS).map(function (s) { return '<a class="btn sm' + (s === status ? ' primary' : '') + '" href="#/demos?status=' + s + '">' + s.charAt(0).toUpperCase() + s.slice(1) + '</a>'; }).join('');
+      var html = '<div class="filters">' + filters + '<input type="text" id="q" placeholder="Search name, email, organisation, courses" value="' + h(params.q || '') + '"></div>' +
+        (j.items.length ? '<div class="table-wrap"><table class="list"><thead><tr><th>From</th><th>Product</th><th>Where</th><th>Seats</th><th>Dates wanted</th><th>Status</th><th>Received</th></tr></thead><tbody>' + j.items.map(function (e) {
+          return '<tr class="clickable" data-href="#/demos/' + e.id + '"><td><b>' + h(e.name) + '</b><br><span class="muted">' + h(e.organisation) + (e.organisation ? ' · ' : '') + h(e.org_type) + '</span></td><td>' + h(e.product) + '</td><td>' + (e.mode === 'onsite' ? 'On site' + (e.city ? ', ' + h(e.city) : '') : 'Online') + '</td><td>' + h(e.seats) + '</td><td>' + h(e.date_1) + (e.date_2 ? '<br><span class="muted">or ' + h(e.date_2) + '</span>' : '') + '</td><td><span class="pill ' + e.status + '">' + e.status + '</span></td><td class="muted">' + fmtDate(e.created_at) + '</td></tr>';
+        }).join('') + '</tbody></table></div>' : '<div class="empty">No demo requests match.</div>');
+      shell(html, 'Demo requests', 'Bookings from the <a href="/demo" target="_blank">demo page</a>. Confirm a date with the client, then mark it scheduled.', '<a class="btn" href="/api/admin/demos/export.csv">Download CSV</a>');
+      bindRows();
+      document.getElementById('q').addEventListener('keydown', function (e) { if (e.key === 'Enter') location.hash = '#/demos?status=' + status + '&q=' + encodeURIComponent(e.target.value); });
+    });
+  }
+  function viewDemo(id) {
+    api('GET', '/demos?status=all').then(function (j) {
+      var e = j.items.filter(function (x) { return String(x.id) === String(id); })[0];
+      if (!e) { toast('Not found', true); location.hash = '#/demos'; return; }
+      var html = '<div class="enq"><div class="card"><h3>Request</h3>' +
+        '<div class="kv"><b>Name</b><span>' + h(e.name) + '</span><b>Organisation</b><span>' + h(e.organisation || '–') + '</span><b>They are</b><span>' + h(e.org_type || '–') + '</span><b>Email</b><span><a href="mailto:' + h(e.email) + '">' + h(e.email) + '</a></span><b>Phone</b><span>' + (e.phone ? '<a href="tel:' + h(e.phone) + '">' + h(e.phone) + '</a>' : '–') + '</span><b>Product</b><span>' + h(e.product || '–') + '</span><b>Where</b><span>' + (e.mode === 'onsite' ? 'On site' + (e.city ? ', ' + h(e.city) : '') : 'Online') + '</span><b>Seats</b><span>' + h(e.seats || '–') + '</span><b>Courses</b><span>' + h(e.courses || '–') + '</span><b>Dates wanted</b><span>' + h(e.date_1) + (e.date_2 ? ' or ' + h(e.date_2) : '') + (e.time_slot ? ', ' + h(e.time_slot) : '') + '</span><b>Received</b><span>' + fmtDate(e.created_at) + '</span></div>' +
+        (e.message ? '<div class="msg" style="margin-top:18px">' + h(e.message) + '</div>' : '') + '</div>' +
+        '<div><div class="card"><h3>Progress</h3><div class="field"><label>Status</label><select id="status">' + DEMO_STATUS.map(function (s) { return '<option' + (s === e.status ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></div><div class="field"><label>Confirmed date and time</label><input type="text" id="sched" value="' + h(e.scheduled_at) + '" placeholder="e.g. 2026-12-20 11:00"></div><div class="field"><label>Internal notes</label><textarea id="notes">' + h(e.notes) + '</textarea></div><button class="btn primary" id="save">Save</button></div>' +
+        '<div class="card"><h3>Reply</h3><p><a class="btn" href="mailto:' + h(e.email) + '?subject=' + encodeURIComponent('Your Marisys demonstration' + (e.product ? ': ' + e.product : '')) + '&body=' + encodeURIComponent('Dear ' + e.name + ',\n\nThank you for your request. We can demonstrate ' + (e.product || 'the product') + ' on ' + e.date_1 + (e.time_slot ? ' (' + e.time_slot + ')' : '') + '.\n\n') + '">Reply by email</a> ' + (e.phone ? '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/' + h(e.phone.replace(/\D/g, '')) + '?text=' + encodeURIComponent('Hello ' + e.name + ', this is Marisys about your demo request for ' + (e.product || 'our product') + '.') + '">WhatsApp</a>' : '') + '</p></div>' +
+        '<button class="btn danger" id="del">Delete request</button></div></div>';
+      shell(html, 'Demo request from ' + e.name, '<a href="#/demos">← All demo requests</a>');
+      document.getElementById('save').addEventListener('click', function () { api('PUT', '/demos/' + e.id, { status: document.getElementById('status').value, notes: document.getElementById('notes').value, scheduled_at: document.getElementById('sched').value }).then(function () { toast('Saved'); }).catch(function (er) { toast(er.message, true); }); });
+      document.getElementById('del').addEventListener('click', function () { if (!confirmDel()) return; api('DELETE', '/demos/' + e.id).then(function () { toast('Deleted'); location.hash = '#/demos'; }); });
+    });
+  }
+
+  // ------------------------------------------------------------ backups
+  function viewBackups() {
+    api('GET', '/backups').then(function (j) {
+      var html = '<div class="form-grid"><div>' + (j.items.length ? '<div class="table-wrap"><table class="list"><thead><tr><th>Backup</th><th>Size</th><th>Made</th><th></th></tr></thead><tbody>' + j.items.map(function (b) { return '<tr><td>' + h(b.name) + '</td><td class="muted">' + Math.round(b.size / 1024) + ' KB</td><td class="muted">' + fmtDate(b.created_at) + '</td><td style="text-align:right"><a class="btn sm" href="/api/admin/backups/' + encodeURIComponent(b.name) + '">Download</a></td></tr>'; }).join('') + '</tbody></table></div>' : '<div class="empty">No backups yet.</div>') + '</div>' +
+        '<div class="card"><h3>About backups</h3><p>A copy of the database (all content, enquiries, accounts and settings) is made every night and kept for 14 days in <code>' + h(j.dir) + '</code>. Uploaded files live in <code>public/uploads</code>; copy that folder as well when you move the site.</p><p>To restore, stop the server, replace <code>data/marisys.db</code> with a backup file, and start it again.</p><button class="btn primary" id="mk">Make a backup now</button></div></div>';
+      shell(html, 'Backups', 'Database copies you can download.');
+      document.getElementById('mk').addEventListener('click', function () { api('POST', '/backups').then(function () { toast('Backup made'); viewBackups(); }).catch(function (er) { toast(er.message, true); }); });
+    });
+  }
+
   // ------------------------------------------------------------ generic list
   function viewList(res) {
     var cfg = R[res];
@@ -281,7 +358,10 @@
     var v = value == null ? '' : value, inner;
     switch (f.type) {
       case 'textarea': inner = '<textarea id="' + id + '" data-path="' + path + '">' + h(v) + '</textarea>'; break;
-      case 'markdown': inner = '<textarea id="' + id + '" class="md" data-path="' + path + '">' + h(v) + '</textarea><p class="note">Markdown: <code>## Heading</code>, <code>**bold**</code>, <code>- list item</code>, <code>[link](https://…)</code>, <code>![picture](/uploads/…)</code></p>'; break;
+      case 'markdown': inner = '<div class="md-wrap"><textarea id="' + id + '" class="md" data-path="' + path + '">' + h(v) + '</textarea><div class="md-preview prose" id="' + id + '_pv" hidden></div></div><p class="note">Markdown: <code>## Heading</code>, <code>**bold**</code>, <code>- list item</code>, <code>[link](https://…)</code>, <code>![picture](/uploads/…)</code> · <button type="button" class="btn sm" data-preview="' + id + '">Preview</button></p>'; break;
+      case 'password': inner = '<input type="password" id="' + id + '" data-path="' + path + '" data-type="password" autocomplete="new-password" value="">'; break;
+      case 'product': inner = '<select id="' + id + '" data-path="' + path + '"><option value="">— none —</option>' + state.meta.products.map(function (p) { return '<option value="' + h(p.name) + '"' + (p.name === v || p.slug === v ? ' selected' : '') + '>' + h(p.name) + '</option>'; }).join('') + '</select>'; break;
+      case 'products': inner = '<div class="checks" data-path="' + path + '" data-type="products">' + (state.meta.products.length ? state.meta.products.map(function (p) { return '<label class="chk"><input type="checkbox" value="' + h(p.slug) + '"' + ((Array.isArray(v) ? v : []).indexOf(p.slug) >= 0 ? ' checked' : '') + '> ' + h(p.name) + '</label>'; }).join('') : '<span class="muted">No products yet.</span>') + '</div>'; break;
       case 'number': inner = '<input type="number" id="' + id + '" data-path="' + path + '" value="' + h(v) + '">'; break;
       case 'check': return '<div class="field check"><input type="checkbox" id="' + id + '" data-path="' + path + '" data-type="check"' + (v && v !== '0' ? ' checked' : '') + '><label for="' + id + '">' + h(f.label) + '</label></div>';
       case 'select': {
@@ -298,9 +378,15 @@
     }
     return '<div class="field">' + lab + inner + '</div>';
   }
+  // Unsaved changes: warn before leaving a form that was edited.
+  var dirty = false;
+  function markDirty() { dirty = true; }
+  function clearDirty() { dirty = false; }
+  window.addEventListener('beforeunload', function (e) { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
   function renderItem(f, it, path, i) {
     var p = path + '.' + i;
-    return '<div class="item" data-item="' + p + '"><div class="item-bar"><b>' + h(f.label.replace(/\s*\(.*$/, '')) + ' ' + (i + 1) + '</b><div class="btns"><button type="button" class="btn sm" data-move="-1" title="Move up">↑</button><button type="button" class="btn sm" data-move="1" title="Move down">↓</button><button type="button" class="btn sm danger" data-remove="1">Remove</button></div></div>' + renderFields(f.fields, it || {}, p) + '</div>';
+    return '<div class="item" data-item="' + p + '" draggable="true"><div class="item-bar"><b title="Drag to reorder" style="cursor:grab">⋮⋮ ' + h(f.label.replace(/\s*\(.*$/, '')) + ' ' + (i + 1) + '</b><div class="btns"><button type="button" class="btn sm" data-move="-1" title="Move up">↑</button><button type="button" class="btn sm" data-move="1" title="Move down">↓</button><button type="button" class="btn sm danger" data-remove="1">Remove</button></div></div>' + renderFields(f.fields, it || {}, p) + '</div>';
   }
   function renderFields(fields, obj, prefix) {
     var out = '', i = 0;
@@ -329,6 +415,8 @@
         return;
       }
       var el = root.querySelector('[data-path="' + path + '"]'); if (!el) return;
+      if (f.type === 'products') { obj[f.key] = Array.prototype.map.call(el.querySelectorAll('input:checked'), function (c) { return c.value; }); return; }
+      if (f.type === 'password') { if (el.value) obj[f.key] = el.value; return; }
       if (f.type === 'check') obj[f.key] = el.checked ? 1 : 0;
       else if (f.type === 'lines') obj[f.key] = el.value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
       else if (f.type === 'rows') obj[f.key] = el.value.split('\n').filter(function (s) { return s.trim(); }).map(function (s) { return s.split('|').map(function (c) { return c.trim(); }); });
@@ -350,7 +438,31 @@
       }
       if (pick) openMediaPicker(function (url) { setImage(pick.getAttribute('data-pick'), url); });
       if (up) uploadForField(up.getAttribute('data-upload'));
+      var pv = e.target.closest('[data-preview]');
+      if (pv) {
+        var ta = document.getElementById(pv.getAttribute('data-preview')), pane = document.getElementById(ta.id + '_pv');
+        if (!pane.hidden) { pane.hidden = true; ta.hidden = false; pv.textContent = 'Preview'; return; }
+        api('POST', '/preview', { text: ta.value }).then(function (j) { pane.innerHTML = j.html || '<p class="muted">Nothing to show.</p>'; pane.hidden = false; ta.hidden = true; pv.textContent = 'Edit'; });
+      }
     });
+    // Drag an item by its title bar to reorder it.
+    var dragging = null;
+    root.addEventListener('dragstart', function (e) { var it = e.target.closest('.item'); if (!it) return; dragging = it; it.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; });
+    root.addEventListener('dragend', function () { if (dragging) dragging.classList.remove('dragging'); dragging = null; });
+    root.addEventListener('dragover', function (e) {
+      var over = e.target.closest('.item'); if (!dragging || !over || over === dragging || over.parentElement !== dragging.parentElement) return;
+      e.preventDefault();
+      var r = over.getBoundingClientRect(), after = e.clientY > r.top + r.height / 2;
+      over.parentElement.insertBefore(dragging, after ? over.nextSibling : over);
+    });
+    root.addEventListener('drop', function (e) {
+      if (!dragging) return; e.preventDefault();
+      var box = dragging.parentElement, p = box.getAttribute('data-items'), f = schemaFor(p);
+      if (f) rerenderList(f, box, p, collectList(f, box, p));
+      markDirty();
+    });
+    root.addEventListener('input', markDirty);
+    root.addEventListener('change', markDirty);
     root.addEventListener('input', function (e) {
       var from = e.target.getAttribute('data-path');
       if (from) { var slugEl = root.querySelector('[data-slug-from="' + from + '"]'); if (slugEl && (!slugEl.value || slugEl.getAttribute('data-auto') === '1')) { slugEl.value = slugify(e.target.value); slugEl.setAttribute('data-auto', '1'); } }
@@ -374,25 +486,70 @@
     };
   }
   function setImage(id, url) { var el = document.getElementById(id); if (!el) return; el.value = url; el.dispatchEvent(new Event('input', { bubbles: true })); }
-  function uploadForField(id) {
+  // Pick a file; pictures go through a crop step first. cb(url) gets the uploaded address.
+  function pickAndUpload(cb) {
     var inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*,video/mp4,video/webm,application/pdf';
     inp.addEventListener('change', function () {
-      if (!inp.files[0]) return;
-      var fd = new FormData(); fd.append('files', inp.files[0]);
-      toast('Uploading…');
-      api('POST', '/media', fd, true).then(function (j) { setImage(id, j.items[0].url); toast('Uploaded'); }).catch(function (er) { toast(er.message, true); });
+      var file = inp.files[0]; if (!file) return;
+      var send = function (blob, name) {
+        var fd = new FormData(); fd.append('files', blob, name || file.name);
+        toast('Uploading…');
+        api('POST', '/media', fd, true).then(function (j) { cb(j.items[0].url); toast('Uploaded'); }).catch(function (er) { toast(er.message, true); });
+      };
+      if (/^image\/(jpeg|png|webp)$/.test(file.type)) cropImage(file, send); else send(file);
     });
     inp.click();
+  }
+  function uploadForField(id) { pickAndUpload(function (url) { setImage(id, url); }); }
+  // A simple crop and resize step on a canvas: choose a shape, drag the frame, upload.
+  function cropImage(file, done) {
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function () {
+      var RATIOS = [['free', 'Free'], ['16:9', 'Wide 16:9'], ['16:10', 'Screenshot 16:10'], ['4:3', '4:3'], ['1:1', 'Square'], ['1200:630', 'Share image']];
+      modal('<div class="bar"><h3>Crop ' + h(file.name) + '</h3><div><button class="btn sm" id="cr-skip">Use as is</button> <button class="btn sm" id="cr-close">Cancel</button></div></div>' +
+        '<div class="filters">' + RATIOS.map(function (r, i) { return '<button type="button" class="btn sm' + (i === 0 ? ' primary' : '') + '" data-ratio="' + r[0] + '">' + r[1] + '</button>'; }).join('') + '<span class="note">Drag the frame to move it; drag its corner to resize. Pictures are scaled to at most 1920 px.</span></div>' +
+        '<div class="crop-stage" id="cr-stage"><canvas id="cr-canvas"></canvas><div class="crop-box" id="cr-box"><i></i></div></div>' +
+        '<p style="margin-top:14px"><button class="btn primary" id="cr-ok">Crop and upload</button></p>');
+      var stage = document.getElementById('cr-stage'), canvas = document.getElementById('cr-canvas'), box = document.getElementById('cr-box');
+      var maxW = Math.min(820, stage.clientWidth || 820), scale = Math.min(1, maxW / img.width, 520 / img.height);
+      canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale);
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      stage.style.width = canvas.width + 'px'; stage.style.height = canvas.height + 'px';
+      var ratio = 0, b = { x: 0, y: 0, w: canvas.width, h: canvas.height };
+      function apply() { box.style.left = b.x + 'px'; box.style.top = b.y + 'px'; box.style.width = b.w + 'px'; box.style.height = b.h + 'px'; }
+      function fit() {
+        if (!ratio) { b = { x: 0, y: 0, w: canvas.width, h: canvas.height }; return apply(); }
+        var w = canvas.width, hh = w / ratio; if (hh > canvas.height) { hh = canvas.height; w = hh * ratio; }
+        b = { x: (canvas.width - w) / 2, y: (canvas.height - hh) / 2, w: w, h: hh }; apply();
+      }
+      fit();
+      document.querySelectorAll('[data-ratio]').forEach(function (bt) { bt.addEventListener('click', function () { document.querySelectorAll('[data-ratio]').forEach(function (x) { x.classList.remove('primary'); }); bt.classList.add('primary'); var r = bt.getAttribute('data-ratio'); ratio = r === 'free' ? 0 : Number(r.split(':')[0]) / Number(r.split(':')[1]); fit(); }); });
+      var drag = null;
+      box.addEventListener('pointerdown', function (e) { e.preventDefault(); drag = { mode: e.target.tagName === 'I' ? 'resize' : 'move', sx: e.clientX, sy: e.clientY, b: Object.assign({}, b) }; box.setPointerCapture(e.pointerId); });
+      box.addEventListener('pointermove', function (e) {
+        if (!drag) return; var dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+        if (drag.mode === 'move') { b.x = Math.max(0, Math.min(canvas.width - b.w, drag.b.x + dx)); b.y = Math.max(0, Math.min(canvas.height - b.h, drag.b.y + dy)); }
+        else { var w = Math.max(40, Math.min(canvas.width - b.x, drag.b.w + dx)), hh = ratio ? w / ratio : Math.max(40, Math.min(canvas.height - b.y, drag.b.h + dy)); if (ratio && b.y + hh > canvas.height) { hh = canvas.height - b.y; w = hh * ratio; } b.w = w; b.h = hh; }
+        apply();
+      });
+      box.addEventListener('pointerup', function () { drag = null; });
+      document.getElementById('cr-close').addEventListener('click', function () { closeModal(); URL.revokeObjectURL(url); });
+      document.getElementById('cr-skip').addEventListener('click', function () { closeModal(); URL.revokeObjectURL(url); done(file); });
+      document.getElementById('cr-ok').addEventListener('click', function () {
+        var sx = b.x / scale, sy = b.y / scale, sw = b.w / scale, sh = b.h / scale, out = Math.min(1, 1920 / Math.max(sw, sh));
+        var c = document.createElement('canvas'); c.width = Math.round(sw * out); c.height = Math.round(sh * out);
+        c.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height);
+        var type = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+        c.toBlob(function (blob) { closeModal(); URL.revokeObjectURL(url); done(blob, file.name.replace(/\.\w+$/, '') + (type === 'image/png' ? '.png' : '.jpg')); }, type, 0.88);
+      });
+    };
+    img.src = url;
   }
   function openMediaPicker(cb) {
     api('GET', '/media').then(function (j) {
       modal('<div class="bar"><h3>Choose a file</h3><div><button class="btn sm" id="pk-upload">Upload new</button> <button class="btn sm" id="pk-close">Close</button></div></div>' + (j.items.length ? '<div class="media-grid">' + j.items.map(function (m) { return '<div class="media-item" data-url="' + h(m.url) + '"><div class="th" style="' + (m.kind === 'image' ? 'background-image:url(\'' + h(m.url) + '\')' : '') + '">' + (m.kind !== 'image' ? m.kind : '') + '</div><div class="nm">' + h(m.filename) + '</div></div>'; }).join('') + '</div>' : '<div class="empty">The library is empty. Upload a file first.</div>'));
       document.getElementById('pk-close').addEventListener('click', closeModal);
-      document.getElementById('pk-upload').addEventListener('click', function () {
-        var inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*,video/mp4,video/webm,application/pdf';
-        inp.addEventListener('change', function () { if (!inp.files[0]) return; var fd = new FormData(); fd.append('files', inp.files[0]); api('POST', '/media', fd, true).then(function (r) { closeModal(); cb(r.items[0].url); toast('Uploaded'); }).catch(function (er) { toast(er.message, true); }); });
-        inp.click();
-      });
+      document.getElementById('pk-upload').addEventListener('click', function () { pickAndUpload(function (url) { closeModal(); cb(url); }); });
       document.querySelectorAll('.media-item').forEach(function (el) { el.addEventListener('click', function () { closeModal(); cb(el.getAttribute('data-url')); }); });
     });
   }
@@ -417,7 +574,7 @@
         if (isNew) { Object.keys(cfg.defaults).forEach(function (k) { if (!(k in data)) data[k] = cfg.defaults[k]; }); }
         var btn = form.querySelector('button[type=submit]'); btn.disabled = true;
         (isNew ? api('POST', '/resources/' + res, data) : api('PUT', '/resources/' + res + '/' + id, data))
-          .then(function (r) { toast('Saved'); if (isNew) location.hash = '#/r/' + res + '/' + r.item.id; else btn.disabled = false; })
+          .then(function (r) { toast('Saved'); clearDirty(); if (isNew) location.hash = '#/r/' + res + '/' + r.item.id; else btn.disabled = false; })
           .catch(function (er) { toast(er.message, true); btn.disabled = false; });
       });
       var del = document.getElementById('del');
@@ -440,7 +597,7 @@
       shell('<form id="bform"><div class="card">' + renderFields(schema, { data: b.data }, '') + '</div><button class="btn primary" type="submit">Save changes</button></form>', b.title, '<a href="#/blocks">← Site sections</a>');
       var form = document.getElementById('bform');
       bindDynamic(form, schemaFinder(schema));
-      form.addEventListener('submit', function (e) { e.preventDefault(); var data = collect(schema, form, '').data; api('PUT', '/blocks/' + key, { title: b.title, data: data }).then(function () { toast('Saved'); }).catch(function (er) { toast(er.message, true); }); });
+      form.addEventListener('submit', function (e) { e.preventDefault(); var data = collect(schema, form, '').data; api('PUT', '/blocks/' + key, { title: b.title, data: data }).then(function () { toast('Saved'); clearDirty(); }).catch(function (er) { toast(er.message, true); }); });
     });
   }
 
@@ -480,15 +637,22 @@
           if (type === 'image') return renderField({ key: k, label: label, type: 'image' }, v, 's.' + k).replace('data-path="s.' + k + '"', 'data-path="s.' + k + '" data-key="' + k + '"');
           if (type === 'textarea') return '<div class="field"><label for="s_' + k + '">' + h(label) + '</label><textarea id="s_' + k + '" data-key="' + k + '">' + h(v) + '</textarea></div>';
           return '<div class="field"><label for="s_' + k + '">' + h(label) + '</label><input type="text" id="s_' + k + '" data-key="' + k + '" value="' + h(v) + '"></div>';
-        }).join('') + '</div>';
+        }).join('') + (sec.notify ? '<p class="note" id="notify-status">Checking what is configured…</p><p><button type="button" class="btn" id="notify-test">Send a test to every channel</button> <span class="note">Save the settings first.</span></p><div id="notify-result"></div>' : '') + '</div>';
       }).join('') + '<button class="btn primary" type="submit">Save settings</button></form>';
-      shell(html, 'Settings', 'Site name, hero text, contact details, social links and which sections are shown.');
+      shell(html, 'Settings', 'Site name, hero text, contact details, social links, notifications and which sections are shown.');
       var form = document.getElementById('sform');
       bindDynamic(form, function () { return null; });
       form.addEventListener('submit', function (e) {
         e.preventDefault(); var out = {};
         form.querySelectorAll('[data-key]').forEach(function (el) { out[el.getAttribute('data-key')] = el.getAttribute('data-type') === 'toggle' ? (el.checked ? '1' : '0') : el.value; });
-        api('PUT', '/settings', { settings: out }).then(function () { toast('Settings saved'); }).catch(function (er) { toast(er.message, true); });
+        api('PUT', '/settings', { settings: out }).then(function () { toast('Settings saved'); clearDirty(); }).catch(function (er) { toast(er.message, true); });
+      });
+      api('GET', '/notify/status').then(function (st) { document.getElementById('notify-status').innerHTML = 'Email (SMTP in .env): <b>' + (st.email ? 'configured' : 'not configured') + '</b> · WhatsApp (tokens in .env): <b>' + (st.whatsapp ? 'configured' : 'not configured') + '</b> · Webhook: <b>' + (s.notify_webhook_url ? 'set' : 'not set') + '</b>'; });
+      document.getElementById('notify-test').addEventListener('click', function () {
+        var btn = this; btn.disabled = true; btn.textContent = 'Sending…';
+        api('POST', '/notify/test').then(function (j) {
+          document.getElementById('notify-result').innerHTML = '<ul style="margin:10px 0 0;padding-left:18px">' + j.results.map(function (r) { return '<li><b>' + r.channel + '</b>: ' + (r.ok ? 'sent' : (r.skipped ? 'skipped (' + h(r.reason) + ')' : 'failed: ' + h(r.reason))) + '</li>'; }).join('') + '</ul>';
+        }).catch(function (er) { toast(er.message, true); }).then(function () { btn.disabled = false; btn.textContent = 'Send a test to every channel'; });
       });
     });
   }
