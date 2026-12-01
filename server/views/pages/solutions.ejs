@@ -1,0 +1,42 @@
+<%- include('../partials/head') %>
+<%- include('../partials/banner', { crumbs: [{ label: 'Solutions' }], title: 'What we do', lead: 'Marisys works across the whole of marine technology: simulators for the training room, software for the institute, the fleet and the port, and the rooms the training happens in. Each one starts from the people who will use what we build.', image: '' }) %>
+<section class="section">
+  <div class="wrap">
+    <% solutions.forEach((s, i) => { %>
+    <div class="sol rv" id="<%= s.slug %>">
+      <div>
+        <span class="ic"><%- icon(s.icon) %></span>
+        <h3><%= s.name %></h3><p class="lead"><%= s.lead %></p>
+        <% if (s.image) { %><div style="margin-top:22px;border-radius:14px;overflow:hidden"><%- include('../partials/pic', { src: s.image, alt: s.name, iconName: s.icon }) %></div><% } %>
+      </div>
+      <div class="sol-body">
+        <p><%= s.intro %></p>
+        <ul class="ticks"><% s.bullets.forEach(b => { %><li><%= b %></li><% }) %></ul>
+        <div class="sol-meta">
+          <div><h5>Typical work</h5><ul><% s.typical_work.forEach(b => { %><li><%= b %></li><% }) %></ul></div>
+          <div><h5>What it gives you</h5><ul><% s.benefits.forEach(b => { %><li><%= b %></li><% }) %></ul></div>
+        </div>
+        <a class="link-arrow" href="/solutions/<%= s.slug %>">More about <%= s.name.toLowerCase() %> <%- icon('arrow') %></a>
+      </div>
+    </div>
+    <% }) %>
+  </div>
+</section>
+<section class="section mist">
+  <div class="wrap">
+    <div class="head rv"><span class="kicker">Our technology</span><h2>How we build</h2><p>The engineering choices behind everything we deliver.</p></div>
+    <div class="tech"><% tech.forEach((t, i) => { %><div class="card rv rv-d<%= (i % 3) + 1 %>"><span class="ic"><%- icon(t.icon) %></span><h3><%= t.title %></h3><p><%= t.text %></p></div><% }) %></div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="head rv"><span class="kicker">Ways to work with us</span><h2>Choose what fits</h2></div>
+    <div class="engage"><% engage.forEach((g, i) => { %>
+      <div class="eg <%= g.highlight ? 'hl' : '' %> rv rv-d<%= i + 1 %>"><span class="lbl"><%= g.label %></span><h3><%= g.title %></h3><p><%= g.text %></p>
+        <ul><% (g.points || []).forEach(p => { %><li><%= p %></li><% }) %></ul>
+        <a class="link-arrow" href="<%= g.link || '/contact' %>"><%= g.link_text || 'Talk to us' %> <%- icon('arrow') %></a></div>
+    <% }) %></div>
+  </div>
+</section>
+<%- include('../partials/cta', { title: 'Not sure which fits?', text: 'Describe what you need and we will suggest where to start.', label: 'Contact us', mist: true }) %>
+<%- include('../partials/foot') %>

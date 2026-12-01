@@ -1,0 +1,4 @@
+<%# A picture with a drawn fallback if the image cannot load. Params: src, alt, iconName, cls %>
+<div class="pic <%= typeof cls !== 'undefined' ? cls : '' %> <%= src ? '' : 'fallback' %>">
+  <% if (src) { %><img src="<%= src %>" alt="<%= alt || '' %>" loading="lazy" data-fallback="<%= iconName || 'anchor' %>"><% } else { %><%- icon(iconName || 'anchor') %><% } %>
+</div>

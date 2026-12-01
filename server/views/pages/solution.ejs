@@ -1,0 +1,35 @@
+<%- include('../partials/head') %>
+<%- include('../partials/banner', { crumbs: [{ label: 'Solutions', href: '/solutions' }, { label: sol.name }], title: sol.name, lead: sol.lead, image: sol.image, iconName: sol.icon, actions: '<a class="btn btn-primary" href="/contact?topic=A+custom+project">Discuss your needs</a>' }) %>
+<section class="section">
+  <div class="wrap two-col">
+    <div>
+      <p class="lead-lg rv"><%= sol.intro %></p>
+      <ul class="ticks rv" style="margin-top:30px"><% sol.bullets.forEach(b => { %><li><%= b %></li><% }) %></ul>
+      <div class="prose rv" style="margin-top:34px"><%- md(sol.body) %></div>
+      <% if (sol.modules.length) { %>
+      <h3 class="h3-sm rv" style="margin-top:44px">Modules and range</h3>
+      <div class="modules"><% sol.modules.forEach((m, i) => { %><div class="module rv rv-d<%= (i % 3) + 1 %>"><b><%= m.title %></b><p><%= m.text %></p><% if (m.status) { %><span class="st"><%= m.status %></span><% } %></div><% }) %></div>
+      <% } %>
+    </div>
+    <aside class="sticky">
+      <div class="sol-meta" style="grid-template-columns:1fr;margin-top:0">
+        <div><h5>Typical work</h5><ul><% sol.typical_work.forEach(b => { %><li><%= b %></li><% }) %></ul></div>
+        <div><h5>What it gives you</h5><ul><% sol.benefits.forEach(b => { %><li><%= b %></li><% }) %></ul></div>
+      </div>
+      <% const rel = products.filter(p => p.status !== 'draft'); if (sol.slug === 'simulation-and-training' && rel.length) { %>
+      <h3 class="h3-sm" style="margin:30px 0 14px">Products in this area</h3>
+      <ul class="side-list"><% rel.forEach(p => { %><li><a href="/products/<%= p.slug %>"><%- icon('simulator') %><%= p.name %></a></li><% }) %></ul>
+      <% } %>
+      <h3 class="h3-sm" style="margin:30px 0 14px">Other solutions</h3>
+      <ul class="side-list"><% others.forEach(o => { %><li><a href="/solutions/<%= o.slug %>"><%- icon(o.icon) %><%= o.name %></a></li><% }) %></ul>
+    </aside>
+  </div>
+</section>
+<section class="section mist">
+  <div class="wrap">
+    <div class="head rv"><span class="kicker">How a project runs</span><h2>From the first conversation to long-term support</h2></div>
+    <div class="process"><% process.forEach((p, i) => { %><div class="proc rv rv-d<%= i + 1 %>"><h4><%= p.title %></h4><p><%= p.text %></p></div><% }) %></div>
+  </div>
+</section>
+<%- include('../partials/cta', { title: 'Talk to us about ' + sol.name.toLowerCase(), text: 'Tell us about your organisation and what you need. We will come back with how we would approach it.', href: '/contact?topic=A+custom+project' }) %>
+<%- include('../partials/foot') %>

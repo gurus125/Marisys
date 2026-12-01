@@ -1,0 +1,57 @@
+<%- include('../partials/head') %>
+<%- include('../partials/banner', { crumbs: [{ label: 'Products' }], title: 'Products', lead: 'Systems and software for maritime training and operations, ready to install, with set-up, training and support included.', image: '' }) %>
+<section class="section mist">
+  <div class="wrap">
+    <div class="filters" role="group" aria-label="Filter by category">
+      <button class="filter" data-filter="all" aria-pressed="true">All products</button>
+      <% categories.forEach(c => { %><button class="filter" data-filter="<%= c.slug %>" aria-pressed="false"><%= c.name %></button><% }) %>
+    </div>
+    <div class="pgrid" id="pgrid">
+      <% const statusLabel = { available: ['Available', ''], coming_soon: ['Coming soon', 'soon'], development: ['In development', 'dev'] }; %>
+      <% products.forEach((p, i) => { const st = statusLabel[p.status] || statusLabel.available; %>
+      <a class="pcard rv rv-d<%= (i % 3) + 1 %>" href="/products/<%= p.slug %>" data-cat="<%= p.category_slug || 'other' %>">
+        <div class="thumb"><% if (p.hero_image) { %><img src="<%= p.hero_image %>" alt="<%= p.name %>" loading="lazy" data-fallback-hide="1"><% } %><span class="cat"><%= p.category_name || 'Product' %></span></div>
+        <div class="pb">
+          <span class="model"><%= p.model_code %></span>
+          <h3><%= p.name %></h3>
+          <p><%= p.summary %></p>
+          <div class="foot-row"><span class="status <%= st[1] %>"><%= st[0] %></span><span class="link-arrow">Details <%- icon('arrow') %></span></div>
+        </div>
+      </a>
+      <% }) %>
+      <a class="pcard soon rv" href="/contact" data-cat="always">
+        <span class="ic"><%- icon('plus') %></span>
+        <h3>More products on the way</h3>
+        <p style="margin-bottom:18px">New simulators and software are in development. Tell us what your institute, company or port needs.</p>
+        <span class="link-arrow">Talk to us <%- icon('arrow') %></span>
+      </a>
+      <a class="pcard soon rv" href="/solutions/custom-maritime-software" data-cat="always">
+        <span class="ic"><%- icon('code') %></span>
+        <h3>Need something custom?</h3>
+        <p style="margin-bottom:18px">When no product fits, we design and build one around your work.</p>
+        <span class="link-arrow">Custom projects <%- icon('arrow') %></span>
+      </a>
+    </div>
+    <p class="empty" id="empty">No products in this category yet. <a href="/contact">Ask us about it</a>.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="head rv"><span class="kicker">Beyond the product list</span><h2>Everything else we build</h2><p>Our products are the packaged part of a wider range. These solution areas cover the rest, from fleet and institute software to port systems and training rooms.</p></div>
+    <div class="range"><% solutions.forEach((s, i) => { %><a class="card rv rv-d<%= (i % 3) + 1 %>" href="/solutions/<%= s.slug %>"><span class="ic"><%- icon(s.icon) %></span><h3><%= s.name %></h3><p><%= s.summary %></p></a><% }) %></div>
+  </div>
+</section>
+<section class="section mist">
+  <div class="wrap">
+    <div class="head rv"><span class="kicker">Every Marisys product</span><h2>What comes as standard</h2></div>
+    <div class="grid-4"><% standardIncluded.forEach((s, i) => { %><div class="card rv rv-d<%= i + 1 %>"><span class="ic"><%- icon(s.icon) %></span><h3><%= s.title %></h3><p><%= s.text %></p></div><% }) %></div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="head rv"><span class="kicker">Buying from Marisys</span><h2>From first look to first use</h2></div>
+    <div class="bp"><% buying.forEach((b, i) => { %><div class="rv rv-d<%= i + 1 %>"><h4><%= b.title %></h4><p><%= b.text %></p></div><% }) %></div>
+  </div>
+</section>
+<%- include('../partials/cta', { title: 'Want to see a product working?', text: 'A demonstration on your own PCs or online.', label: 'Request a demo', href: '/contact?topic=A+demonstration', mist: true }) %>
+<%- include('../partials/foot') %>

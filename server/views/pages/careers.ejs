@@ -1,0 +1,17 @@
+<%- include('../partials/head') %>
+<%- include('../partials/banner', { crumbs: [{ label: 'About', href: '/about' }, { label: 'Careers' }], title: 'Careers', lead: 'Software engineers, mariners and instructors: work on technology the maritime industry actually uses.', image: '' }) %>
+<section class="section">
+  <div class="wrap two-col">
+    <div>
+      <h3 class="h3-sm rv">Open roles</h3>
+      <% if (openings.length) { %><div class="jobs"><% openings.forEach((j, i) => { %><a class="job rv rv-d<%= i + 1 %>" href="/careers/<%= j.slug %>"><div><b><%= j.title %></b><span><%= j.summary %></span><div class="tags"><% [j.department, j.location, j.type].filter(Boolean).forEach(t => { %><em><%= t %></em><% }) %></div></div><span class="link-arrow">View <%- icon('arrow') %></span></a><% }) %></div>
+      <% } else { %><p class="empty rv" style="display:block;margin-top:0">No roles are advertised right now. We still read every open application.</p><% } %>
+      <h3 class="h3-sm rv" style="margin-top:44px">How we work</h3>
+      <div class="pillars" style="grid-template-columns:1fr 1fr"><% values.forEach((v, i) => { %><div class="value rv rv-d<%= (i % 2) + 1 %>"><h4><%= v.title %></h4><p><%= v.text %></p></div><% }) %></div>
+    </div>
+    <div>
+      <%- include('../partials/enquiry-form', { heading: 'Open application', topic: 'Careers', hideTopic: true, source: 'careers', products: [], prefill: {} }) %>
+    </div>
+  </div>
+</section>
+<%- include('../partials/foot') %>

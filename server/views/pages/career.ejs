@@ -1,0 +1,12 @@
+<%- include('../partials/head') %>
+<%- include('../partials/banner', { crumbs: [{ label: 'Careers', href: '/careers' }, { label: job.title }], title: job.title, lead: job.summary, image: '' }) %>
+<section class="section">
+  <div class="wrap two-col">
+    <div>
+      <div class="tags rv" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px"><% [job.department, job.location, job.type].filter(Boolean).forEach(t => { %><em style="font:600 12px/1 var(--mono);font-style:normal;color:var(--sea);background:#e9f3fb;padding:7px 10px;border-radius:6px"><%= t %></em><% }) %></div>
+      <div class="prose rv"><%- md(job.body) %></div>
+    </div>
+    <div><%- include('../partials/enquiry-form', { heading: 'Apply for ' + job.title, topic: 'Careers', hideTopic: true, source: 'careers:' + job.slug, products: [], prefill: {} }) %></div>
+  </div>
+</section>
+<%- include('../partials/foot') %>

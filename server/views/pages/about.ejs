@@ -1,0 +1,43 @@
+<%- include('../partials/head') %>
+<%- include('../partials/banner', { crumbs: [{ label: 'About' }], title: 'About ' + settings.site_name, lead: 'A marine technology company from India, building simulators, software and systems for the maritime world: for institutes, shipping companies, ports and the businesses that serve them.', image: '' }) %>
+<section class="section">
+  <div class="wrap"><p class="statement rv"><%= settings.site_name %> builds technology for the maritime world, <em>starting from the people who use it</em>: the trainee at the console, the instructor running the class, the officer on the bridge, the superintendent in the office and the planner in the port.</p></div>
+</section>
+<section class="section mist">
+  <div class="wrap story">
+    <div class="rv"><span class="kicker">Our story</span><h2 style="font-size:clamp(28px,3.2vw,40px);margin:14px 0 0">Why we started</h2></div>
+    <div class="prose rv"><% story.forEach((s, i) => { %><p><%= s.text %></p><% }) %></div>
+  </div>
+</section>
+<section class="section dark">
+  <div class="wrap"><div class="stats"><% stats.forEach((s, i) => { %><div class="stat rv rv-d<%= i + 1 %>"><b><span data-count="<%= s.value %>"><%= s.value %></span><small><%= s.suffix %></small></b><span><%= s.label %></span></div><% }) %></div></div>
+</section>
+<section class="section">
+  <div class="wrap mv"><% mission.forEach((m, i) => { %><div class="card rv rv-d<%= i + 1 %>"><span class="ic"><%- icon(m.icon) %></span><h3><%= m.title %></h3><p><%= m.text %></p></div><% }) %></div>
+</section>
+<section class="section mist">
+  <div class="wrap">
+    <div class="head rv"><span class="kicker">What we value</span><h2>How we work</h2></div>
+    <div class="pillars"><% values.forEach((v, i) => { %><div class="value rv rv-d<%= (i % 3) + 1 %>"><h4><%= v.title %></h4><p><%= v.text %></p></div><% }) %></div>
+  </div>
+</section>
+<% if (team.length) { %>
+<section class="section">
+  <div class="wrap">
+    <div class="head rv"><span class="kicker">People</span><h2>The team</h2><p>Engineers and mariners, working together.</p></div>
+    <div class="team"><% team.forEach((m, i) => { %><div class="member rv rv-d<%= (i % 4) + 1 %>"><div class="photo <%= m.photo ? '' : 'fallback' %>"><% if (m.photo) { %><img src="<%= m.photo %>" alt="<%= m.name %>" loading="lazy"><% } else { %><%= m.name.charAt(0) %><% } %></div><div class="b"><b><%= m.name %></b><span><%= m.role %></span><% if (m.bio) { %><p><%= m.bio %></p><% } %><% if (m.linkedin) { %><p><a href="<%= m.linkedin %>" target="_blank" rel="noopener" class="link-arrow" style="font-size:13.5px">LinkedIn <%- icon('arrow') %></a></p><% } %></div></div><% }) %></div>
+  </div>
+</section>
+<% } %>
+<section class="section <%= team.length ? 'mist' : '' %>">
+  <div class="wrap story">
+    <div class="rv"><span class="kicker">Careers</span><h2 style="font-size:clamp(28px,3.2vw,40px);margin:14px 0 0">Work with us</h2></div>
+    <div class="prose rv">
+      <p>We are always glad to hear from software engineers who want to work on real problems, and from mariners and instructors who want to shape the tools of their profession.</p>
+      <% if (openings.length) { %><p>Open roles right now:</p><div class="jobs" style="margin:16px 0 8px"><% openings.forEach(j => { %><a class="job" href="/careers/<%= j.slug %>"><div><b><%= j.title %></b><span><%= j.summary %></span></div><span class="link-arrow">View <%- icon('arrow') %></span></a><% }) %></div><% } else { %><p>If that is you, send us a few lines about yourself and what you would like to work on.</p><% } %>
+      <p style="margin-top:22px"><a class="btn btn-dark" href="/careers">Careers at <%= settings.site_name %></a></p>
+    </div>
+  </div>
+</section>
+<%- include('../partials/cta', { title: 'Work with ' + settings.site_name, text: 'Institutes, shipping companies, ports and marine businesses: we would like to hear from you.', label: 'Get in touch', mist: !team.length }) %>
+<%- include('../partials/foot') %>

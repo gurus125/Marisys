@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<% const pageTitle = meta.title ? (meta.title.includes(settings.site_name || 'Marisys') ? meta.title : meta.title + (settings.seo_title_suffix || ' · Marisys')) : (settings.site_name + ' · ' + settings.site_tagline); %>
+<title><%= pageTitle %></title>
+<meta name="description" content="<%= meta.description || settings.site_description %>">
+<meta property="og:title" content="<%= pageTitle %>">
+<meta property="og:description" content="<%= meta.description || settings.site_description %>">
+<meta property="og:type" content="website">
+<% if (meta.image) { %><meta property="og:image" content="<%= meta.image.startsWith('http') ? meta.image : siteUrl + meta.image %>"><% } %>
+<meta name="theme-color" content="#040d1d">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css?v=1">
+<% if (settings.analytics_id) { %>
+<script async src="https://www.googletagmanager.com/gtag/js?id=<%= settings.analytics_id %>"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','<%= settings.analytics_id %>');</script>
+<% } %>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"<%= settings.site_name %>","url":"<%= siteUrl || '' %>","email":"<%= settings.contact_email %>","telephone":"<%= settings.contact_phone %>","address":"<%= settings.contact_address %>"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="<%= settings.site_name %> home">
+      <%- include('logo') %>
+      <span><b><%= settings.site_name %></b><small><%= settings.site_tagline %></small></span>
+    </a>
+    <button class="menu-toggle" aria-label="Open the menu" aria-expanded="false" aria-controls="navlinks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav-links" id="navlinks" aria-label="Main">
+      <a href="/" <%- nav === 'home' ? 'class="active" aria-current="page"' : '' %>>Home</a>
+      <a href="/solutions" <%- nav === 'solutions' ? 'class="active" aria-current="page"' : '' %>>Solutions</a>
+      <a href="/industries" <%- nav === 'industries' ? 'class="active" aria-current="page"' : '' %>>Industries</a>
+      <a href="/products" <%- nav === 'products' ? 'class="active" aria-current="page"' : '' %>>Products</a>
+      <% if (settings.show_news === '1') { %><a href="/news" <%- nav === 'news' ? 'class="active" aria-current="page"' : '' %>>News</a><% } %>
+      <a href="/about" <%- nav === 'about' ? 'class="active" aria-current="page"' : '' %>>About</a>
+      <a href="/contact" <%- nav === 'contact' ? 'class="active" aria-current="page"' : '' %>>Contact</a>
+      <a class="btn btn-primary" href="/contact">Get in touch</a>
+    </nav>
+  </div>
+</header>
+<main id="main">

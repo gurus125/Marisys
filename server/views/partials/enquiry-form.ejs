@@ -1,0 +1,20 @@
+<form class="enquiry rv" id="enquiry" novalidate data-source="<%= source %>">
+  <h3><%= heading %></h3>
+  <div><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+  <div><label for="f-org">Organisation</label><input id="f-org" name="organisation" autocomplete="organization"></div>
+  <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+  <div><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+  <% if (!hideTopic) { %>
+  <div><label for="f-type">You are</label>
+    <select id="f-type" name="type"><% ['A training institute', 'A shipping company', 'A port or terminal', 'A shipyard or engineering firm', 'A marine business', 'An individual', 'Other'].forEach(o => { %><option <%= prefill.type === o ? 'selected' : '' %>><%= o %></option><% }) %></select></div>
+  <div><label for="f-topic">About</label>
+    <select id="f-topic" name="topic"><% ['A product', 'A demonstration', 'A custom project', 'Fleet management software', 'Training institute software', 'Port systems', 'Training facilities', 'Partnership', 'Careers', 'Something else'].forEach(o => { %><option <%= prefill.topic === o ? 'selected' : '' %>><%= o %></option><% }) %></select></div>
+  <% if (products.length) { %><div class="full"><label for="f-product">Product (if any)</label><select id="f-product" name="product"><option value="">Not about a specific product</option><% products.forEach(p => { %><option <%= prefill.product === p.name ? 'selected' : '' %>><%= p.name %></option><% }) %></select></div><% } %>
+  <% } else { %><input type="hidden" name="topic" value="<%= topic %>"><% } %>
+  <div class="full"><label for="f-msg"><%= hideTopic ? 'About you' : 'Message' %></label><textarea id="f-msg" name="message" placeholder="<%= hideTopic ? 'A few lines about yourself, your experience and what you would like to work on. Include a link to your CV or profile.' : 'A few lines about what you need' %>" required></textarea></div>
+  <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="btn btn-dark" type="submit">Send message</button>
+  <span class="form-note">We reply within <%= settings.reply_time || 'two working days' %>.</span>
+  <div class="err" id="ferr" role="alert"></div>
+  <div class="sent" id="sent" role="status">Thank you. We will be in touch soon.</div>
+</form>

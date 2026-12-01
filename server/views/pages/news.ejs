@@ -1,0 +1,9 @@
+<%- include('../partials/head') %>
+<%- include('../partials/banner', { crumbs: [{ label: 'News' }], title: 'News and insights', lead: 'Product news, thinking on maritime training and technology, and notes from the company.', image: '' }) %>
+<section class="section">
+  <div class="wrap">
+    <% if (posts.length) { %><div class="posts"><% posts.forEach((n, i) => { %><%- include('../partials/post-card', { n, i }) %><% }) %></div>
+    <% } else { %><p class="empty" style="display:block;margin-top:0">Nothing published yet. Check back soon.</p><% } %>
+  </div>
+</section>
+<%- include('../partials/foot') %>

@@ -1,0 +1,17 @@
+<%- include('../partials/head') %>
+<%- include('../partials/banner', { crumbs: [{ label: 'Contact' }], title: 'Contact us', lead: 'For products, demonstrations, projects, careers or anything else. We read every message.', image: '' }) %>
+<section class="section mist">
+  <div class="wrap contact-grid">
+    <div>
+      <% if (settings.contact_email) { %><a class="cp rv" href="mailto:<%= settings.contact_email %>"><span class="ic"><%- icon('mail') %></span><span><b>Email</b><span><%= settings.contact_email %></span></span></a><% } %>
+      <% if (settings.contact_phone) { %><a class="cp rv rv-d1" href="tel:<%= settings.contact_phone.replace(/[^\d+]/g, '') %>"><span class="ic"><%- icon('phone') %></span><span><b>Phone<%= settings.contact_whatsapp ? ' and WhatsApp' : '' %></b><span><%= settings.contact_phone %></span></span></a><% } %>
+      <% if (settings.contact_address) { %><a class="cp rv rv-d2" href="<%= settings.contact_map_url ? settings.contact_map_url : 'https://www.google.com/maps/search/' + encodeURIComponent(settings.contact_address) %>" target="_blank" rel="noopener"><span class="ic"><%- icon('pin') %></span><span><b>Office</b><span><%= settings.contact_address %></span></span></a><% } %>
+      <% if (settings.contact_hours) { %><div class="hours rv rv-d3"><b>Office hours</b><%= settings.contact_hours %></div><% } %>
+      <% if (settings.contact_map_embed) { %><div class="map rv"><iframe src="<%= settings.contact_map_embed %>" loading="lazy" title="Map" referrerpolicy="no-referrer-when-downgrade"></iframe></div><% } %>
+      <h3 style="font-size:20px;margin-top:34px" class="rv">What happens next</h3>
+      <div class="next-steps rv"><% nextSteps.forEach((n, i) => { %><div class="ns"><i><%= String(i + 1).padStart(2, '0') %></i><div><b><%= n.title %></b><span><%= n.text %></span></div></div><% }) %></div>
+    </div>
+    <%- include('../partials/enquiry-form', { heading: 'Send us a message', topic: '', hideTopic: false, source: 'contact', products, prefill }) %>
+  </div>
+</section>
+<%- include('../partials/foot') %>

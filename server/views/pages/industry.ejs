@@ -1,0 +1,23 @@
+<%- include('../partials/head') %>
+<%- include('../partials/banner', { crumbs: [{ label: 'Industries', href: '/industries' }, { label: ind.name }], title: ind.name, lead: ind.summary, image: ind.image, iconName: ind.icon, actions: '<a class="btn btn-primary" href="/contact">Talk to us</a>' }) %>
+<section class="section">
+  <div class="wrap two-col">
+    <div>
+      <div class="prose rv"><%- md(ind.body) %></div>
+      <% if (ind.challenges.length) { %>
+      <h3 class="h3-sm rv" style="margin-top:40px">The work and its challenges</h3>
+      <ul class="ticks rv"><% ind.challenges.forEach(c => { %><li><%= c %></li><% }) %></ul>
+      <% } %>
+      <h3 class="h3-sm rv" style="margin-top:40px">What we provide</h3>
+      <div class="grid-2"><% ind.bullets.forEach((b, i) => { %><div class="card rv rv-d<%= (i % 2) + 1 %>" style="padding:20px 22px"><h3 style="font-size:17px;margin:0"><%= b %></h3></div><% }) %></div>
+    </div>
+    <aside class="sticky">
+      <h3 class="h3-sm" style="margin-bottom:14px">Relevant solutions</h3>
+      <ul class="side-list"><% solutions.forEach(s => { %><li><a href="/solutions/<%= s.slug %>"><%- icon(s.icon) %><%= s.name %></a></li><% }) %></ul>
+      <h3 class="h3-sm" style="margin:30px 0 14px">Other industries</h3>
+      <ul class="side-list"><% others.forEach(o => { %><li><a href="/industries/<%= o.slug %>"><%- icon(o.icon) %><%= o.name %></a></li><% }) %></ul>
+    </aside>
+  </div>
+</section>
+<%- include('../partials/cta', { title: 'Working in this field?', text: 'Tell us about your organisation and the work you want to make easier.', mist: true }) %>
+<%- include('../partials/foot') %>

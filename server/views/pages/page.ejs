@@ -1,0 +1,4 @@
+<%- include('../partials/head') %>
+<%- include('../partials/banner', { crumbs: [{ label: page.title }], title: page.title, lead: page.lead, image: '' }) %>
+<section class="section"><div class="wrap"><article class="article prose rv"><%- md(page.body) %></article></div></section>
+<%- include('../partials/foot') %>

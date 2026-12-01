@@ -1,0 +1,10 @@
+<section class="banner <%= typeof image !== 'undefined' && image ? 'has-img' : '' %>">
+  <% if (typeof image !== 'undefined' && image) { %><div class="bg" aria-hidden="true"><img src="<%= image %>" alt="" data-fallback-hide="1"></div><% } %>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><% (crumbs || []).forEach(c => { %><span aria-hidden="true">/</span><% if (c.href) { %><a href="<%= c.href %>"><%= c.label %></a><% } else { %><span><%= c.label %></span><% } %><% }) %></nav>
+    <% if (typeof iconName !== 'undefined' && iconName) { %><span class="ic" style="margin-top:22px"><%- icon(iconName) %></span><% } %>
+    <h1><%= title %></h1>
+    <% if (lead) { %><p><%= lead %></p><% } %>
+    <% if (typeof actions !== 'undefined' && actions) { %><div class="hero-cta" style="margin-top:26px"><%- actions %></div><% } %>
+  </div>
+</section>

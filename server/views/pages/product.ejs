@@ -1,0 +1,110 @@
+<%- include('../partials/head') %>
+<% const imgs = p.images.length ? p.images : (p.hero_image ? [{ url: p.hero_image, caption: p.name }] : []); %>
+<% const statusLabel = { available: 'Available', coming_soon: 'Coming soon', development: 'In development' }; %>
+<section class="section" style="padding-top:44px">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb" style="margin-bottom:28px;color:var(--muted)"><a href="/" style="color:var(--muted)">Home</a><span aria-hidden="true">/</span><a href="/products" style="color:var(--muted)">Products</a><span aria-hidden="true">/</span><span><%= p.name %></span></nav>
+    <div class="pd">
+      <div class="gallery rv">
+        <% if (imgs.length) { %>
+        <div class="main" id="gmain" role="img" aria-label="<%= imgs[0].caption %>" data-index="0"><img src="<%= imgs[0].url %>" alt="<%= imgs[0].caption %>" data-fallback-hide="1"></div>
+        <% if (imgs.length > 1) { %>
+        <div class="thumbs" role="group" aria-label="Pictures"><% imgs.forEach((im, i) => { %><button type="button" aria-pressed="<%= i === 0 %>" data-index="<%= i %>" data-src="<%= im.url %>" data-cap="<%= im.caption %>" aria-label="<%= im.caption %>"><img src="<%= im.url %>" alt="" loading="lazy" data-fallback-hide="1"></button><% }) %></div>
+        <% } %>
+        <p class="caption" id="gcap"><%= imgs[0].caption %></p>
+        <% } else { %><div class="main pic fallback"><%- icon('simulator') %></div><% } %>
+      </div>
+      <div class="pd-info rv rv-d1">
+        <span class="model"><%= (p.category_name || 'Product').toUpperCase() %> · <%= p.model_code %></span>
+        <h2><%= p.name %></h2>
+        <p class="tag"><%= p.tagline %></p>
+        <div class="prose" style="margin-bottom:22px"><%- md(p.description) %></div>
+        <% if (p.key_facts.length) { %><div class="keyfacts"><% p.key_facts.forEach(k => { %><div class="kf"><b><%= k.value %></b><span><%= k.label %></span></div><% }) %></div><% } %>
+        <div class="pd-actions">
+          <a class="btn btn-dark" href="/contact?topic=A+demonstration&product=<%= encodeURIComponent(p.name) %>">Request a demo</a>
+          <a class="btn btn-line" href="/contact?topic=A+product&product=<%= encodeURIComponent(p.name) %>">Ask for a quote</a>
+          <% if (p.brochure_url) { %><a class="btn btn-line" href="<%= p.brochure_url %>" target="_blank" rel="noopener">Brochure (PDF)</a><% } %>
+        </div>
+        <% if (p.status !== 'available') { %><p class="note">Status: <%= statusLabel[p.status] || p.status %>. Ask us for the expected availability.</p><% } %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<% if (p.video_url) { const yt = p.video_url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([\w-]{6,})/); const vm = p.video_url.match(/vimeo\.com\/(\d+)/); %>
+<section class="section mist" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv" style="padding-top:60px"><span class="kicker">See it working</span><h2><%= p.name %> in action</h2></div>
+    <div class="video-wrap rv">
+      <% if (yt) { %><iframe src="https://www.youtube-nocookie.com/embed/<%= yt[1] %>" title="<%= p.name %> video" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      <% } else if (vm) { %><iframe src="https://player.vimeo.com/video/<%= vm[1] %>" title="<%= p.name %> video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      <% } else { %><video controls preload="metadata" poster="<%= p.hero_image %>"><source src="<%= p.video_url %>"></video><% } %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<% if (p.courses.length) { %>
+<section class="section dark">
+  <div class="wrap">
+    <div class="head rv"><span class="kicker">Courses</span><h2><%= p.courses_title || 'Built for the courses you run' %></h2><% if (p.courses_intro) { %><p><%= p.courses_intro %></p><% } %></div>
+    <div class="course-row"><% p.courses.forEach((c, i) => { %><div class="course rv rv-d<%= (i % 3) + 1 %>"><b><%= c.title %></b><span><%= c.text %></span><% if (c.tag) { %><span class="tag"><%= c.tag %></span><% } %></div><% }) %></div>
+  </div>
+</section>
+<% } %>
+
+<% if (p.highlights.length) { %>
+<section class="section mist">
+  <div class="wrap">
+    <div class="head rv"><span class="kicker">Highlights</span><h2>What it does</h2></div>
+    <div class="grid-3"><% p.highlights.forEach((h, i) => { %><div class="card rv rv-d<%= (i % 3) + 1 %>"><span class="ic"><%- icon(h.icon || 'check') %></span><h3><%= h.title %></h3><p><%= h.text %></p><% if ((h.points || []).length) { %><ul><% h.points.forEach(pt => { %><li><%= pt %></li><% }) %></ul><% } %></div><% }) %></div>
+  </div>
+</section>
+<% } %>
+
+<% p.tables.forEach(t => { %>
+<section class="section">
+  <div class="wrap">
+    <div class="head rv"><% if (t.kicker) { %><span class="kicker"><%= t.kicker %></span><% } %><h2><%= t.title %></h2><% if (t.intro) { %><p><%= t.intro %></p><% } %></div>
+    <div class="table-scroll rv"><table class="lib"><thead><tr><% (t.columns || []).forEach(c => { %><th><%= c %></th><% }) %></tr></thead><tbody><% (t.rows || []).forEach(r => { %><tr><% r.forEach((cell, ci) => { %><td class="<%= /^\d+$/.test(String(cell).trim()) ? 'num' : '' %>"><%= cell %></td><% }) %></tr><% }) %></tbody></table></div>
+  </div>
+</section>
+<% }) %>
+
+<% if (p.lists.length) { %>
+<section class="section mist">
+  <div class="wrap list-cols"><% p.lists.forEach(l => { %>
+    <div class="rv"><h3><%= l.title %></h3><ul class="mini"><% (l.items || []).forEach(it => { %><li><%= it.name %> <span><%= it.note %></span></li><% }) %></ul><% if (l.note) { %><p class="note"><%= l.note %></p><% } %></div>
+  <% }) %></div>
+</section>
+<% } %>
+
+<% if (p.specs.length || p.included.length) { %>
+<section class="section">
+  <div class="wrap two-col">
+    <% if (p.specs.length) { %><div class="rv"><h3 class="h3-sm">Specifications</h3><table class="spec"><tbody><% p.specs.forEach(s => { %><tr><th><%= s.name %></th><td><%= s.value %></td></tr><% }) %></tbody></table></div><% } %>
+    <% if (p.included.length) { %><div class="rv rv-d1"><h3 class="h3-sm">What comes with it</h3><ul class="box-list"><% p.included.forEach(s => { %><li><b><%= s.title %></b><span><%= s.text %></span></li><% }) %></ul></div><% } %>
+  </div>
+</section>
+<% } %>
+
+<% if (p.faqs.length) { %>
+<section class="section mist">
+  <div class="wrap faq-wrap">
+    <div class="head rv"><span class="kicker"><%= p.model_code || p.name %></span><h2>Questions about this product</h2></div>
+    <div class="rv"><%- include('../partials/faq', { items: p.faqs }) %></div>
+  </div>
+</section>
+<% } %>
+
+<% if (others.length) { %>
+<section class="section">
+  <div class="wrap">
+    <div class="head row rv"><div><span class="kicker">More</span><h2>Other products</h2></div><a class="link-arrow" href="/products">All products <%- icon('arrow') %></a></div>
+    <div class="pgrid" style="margin-top:0"><% others.slice(0, 3).forEach((o, i) => { %><a class="pcard rv rv-d<%= i + 1 %>" href="/products/<%= o.slug %>"><div class="thumb"><% if (o.hero_image) { %><img src="<%= o.hero_image %>" alt="" loading="lazy" data-fallback-hide="1"><% } %><span class="cat"><%= o.category_name || 'Product' %></span></div><div class="pb"><span class="model"><%= o.model_code %></span><h3><%= o.name %></h3><p><%= o.summary %></p></div></a><% }) %></div>
+  </div>
+</section>
+<% } %>
+
+<%- include('../partials/cta', { title: 'See ' + p.name + ' working', text: 'A demonstration on your own PCs or online.', label: 'Request a demo', href: '/contact?topic=A+demonstration&product=' + encodeURIComponent(p.name), mist: !others.length }) %>
+<%- include('../partials/foot') %>

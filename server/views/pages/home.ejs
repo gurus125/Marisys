@@ -1,0 +1,190 @@
+<%- include('../partials/head') %>
+<section class="hero">
+  <div class="hero-video" aria-hidden="true">
+    <% if (settings.hero_video_url) { %><video autoplay muted loop playsinline preload="metadata" poster="<%= settings.hero_video_poster %>" data-hero-video><source src="<%= settings.hero_video_url %>" type="video/mp4"></video>
+    <% } else if (settings.hero_video_poster) { %><img src="<%= settings.hero_video_poster %>" alt="" data-fallback-hide="1"><% } %>
+  </div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="kicker rv"><%= settings.hero_kicker %></span>
+      <h1 class="rv rv-d1"><%- emphasise(settings.hero_title) %></h1>
+      <p class="lead rv rv-d2"><%= settings.hero_lead %></p>
+      <div class="hero-cta rv rv-d3">
+        <a class="btn btn-primary" href="/solutions">What we do <%- icon('arrow') %></a>
+        <a class="btn btn-ghost" href="/products">Our products</a>
+      </div>
+      <div class="hero-badges rv rv-d4">
+        <span>SIMULATORS</span><span>INSTITUTE SOFTWARE</span><span>FLEET MANAGEMENT</span><span>PORT SYSTEMS</span><span>CUSTOM SOFTWARE</span>
+      </div>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <svg viewBox="0 0 600 440">
+        <defs>
+          <linearGradient id="w1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f4f8c"/><stop offset="1" stop-color="#071731"/></linearGradient>
+          <linearGradient id="w2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b3a6e"/><stop offset="1" stop-color="#071731"/></linearGradient>
+          <radialGradient id="beam" cx="0" cy="0" r="1"><stop offset="0" stop-color="#22c7e0" stop-opacity=".55"/><stop offset="1" stop-color="#22c7e0" stop-opacity="0"/></radialGradient>
+        </defs>
+        <g stroke="rgba(140,190,255,.12)" stroke-width="1"><path d="M0 60H600M0 140H600M0 220H600"/><path d="M60 0V300M180 0V300M300 0V300M420 0V300M540 0V300"/></g>
+        <path d="M40 250 C140 200 210 230 300 180 S470 120 560 70" fill="none" stroke="#22c7e0" stroke-width="1.6" stroke-dasharray="5 6" opacity=".8"/>
+        <g fill="#071731" stroke="#22c7e0" stroke-width="1.6"><circle cx="160" cy="214" r="5"/><circle cx="420" cy="132" r="5"/></g>
+        <circle cx="560" cy="70" r="6" fill="#22c7e0"/><circle cx="560" cy="70" r="6" fill="none" stroke="#22c7e0" class="ping"/>
+        <g class="sweep"><path d="M472 120 L556 120 A84 84 0 0 0 539.9 70.6 Z" fill="url(#beam)"/></g>
+        <g class="swell2"><path d="M-40 300 Q 20 290 80 300 T 200 300 T 320 300 T 440 300 T 560 300 T 680 300 V440 H-40Z" fill="url(#w2)"/></g>
+        <g class="bob">
+          <path d="M150 322 L470 322 L448 358 L178 358 Z" fill="#e9f1fb"/><path d="M178 358 L448 358 L442 368 L184 368 Z" fill="#b42318"/>
+          <rect x="200" y="300" width="44" height="22" fill="#22c7e0" opacity=".9"/><rect x="248" y="300" width="44" height="22" fill="#f2b43c"/><rect x="296" y="300" width="44" height="22" fill="#0f6fb8"/><rect x="224" y="278" width="44" height="22" fill="#0f6fb8"/><rect x="272" y="278" width="44" height="22" fill="#22c7e0" opacity=".9"/>
+          <rect x="370" y="270" width="62" height="52" fill="#e9f1fb"/><rect x="364" y="262" width="74" height="10" fill="#cfdcec"/>
+          <g fill="#0b2148"><rect x="378" y="280" width="9" height="7"/><rect x="392" y="280" width="9" height="7"/><rect x="406" y="280" width="9" height="7"/><rect x="420" y="280" width="7" height="7"/></g>
+          <rect x="398" y="226" width="4" height="36" fill="#cfdcec"/><rect x="380" y="232" width="40" height="4" rx="2" fill="#22c7e0"/>
+        </g>
+        <g class="swell1"><path d="M-40 352 Q 30 338 100 352 T 240 352 T 380 352 T 520 352 T 660 352 V440 H-40Z" fill="url(#w1)" opacity=".95"/></g>
+        <g class="swell3"><path d="M-40 384 Q 40 372 120 384 T 280 384 T 440 384 T 600 384 T 760 384 V440 H-40Z" fill="#071731"/></g>
+      </svg>
+      <div class="tagbox a"><span class="t">WAYPOINT 3</span>ETA <b>14:20</b> · XTD <b>0.02 NM</b></div>
+      <div class="tagbox b"><span class="t">OWN SHIP</span>HDG <b>062°</b> · SOG <b>14.2 kn</b></div>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"></div>
+</section>
+
+<div class="glance">
+  <div class="wrap glance-grid">
+    <% glance.forEach((g, i) => { %><div class="gl rv rv-d<%= i + 1 %>"><%- icon(g.icon) %><div><b><%= g.title %></b><span><%= g.text %></span></div></div><% }) %>
+  </div>
+</div>
+
+<section class="section">
+  <div class="wrap">
+    <div class="head row rv">
+      <div>
+        <span class="kicker">What we do</span>
+        <h2>Marine technology from the training room to the fleet and the port</h2>
+        <p>We bring maritime knowledge and modern software engineering together, so that what we build fits the way the industry actually works.</p>
+      </div>
+      <a class="link-arrow" href="/solutions">All solutions <%- icon('arrow') %></a>
+    </div>
+    <div class="grid-4">
+      <% solutions.forEach((s, i) => { %>
+      <a class="card rv rv-d<%= (i % 4) + 1 %>" href="/solutions/<%= s.slug %>">
+        <span class="ic"><%- icon(s.icon) %></span>
+        <h3><%= s.name %></h3>
+        <p><%= s.summary %></p>
+        <ul><% s.bullets.slice(0, 3).forEach(b => { %><li><%= b %></li><% }) %></ul>
+      </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section dark">
+  <div class="wrap">
+    <div class="stats">
+      <% stats.forEach((s, i) => { %><div class="stat rv rv-d<%= i + 1 %>"><b><span data-count="<%= s.value %>"><%= s.value %></span><small><%= s.suffix %></small></b><span><%= s.label %></span></div><% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section mist">
+  <div class="wrap">
+    <div class="head row rv">
+      <div>
+        <span class="kicker">Industries</span>
+        <h2>Made for the maritime industry</h2>
+        <p>We work with the organisations that train seafarers, run ships and keep ports moving.</p>
+      </div>
+      <a class="link-arrow" href="/industries">All industries <%- icon('arrow') %></a>
+    </div>
+    <div class="ind-grid">
+      <% industries.forEach((d, i) => { %>
+      <a class="ind rv rv-d<%= (i % 3) + 1 %>" href="/industries/<%= d.slug %>">
+        <div class="top <%= d.image ? 'has-img' : '' %>"><% if (d.image) { %><img src="<%= d.image %>" alt="" loading="lazy" data-fallback-hide="1"><% } %><span class="n"><%= String(i + 1).padStart(2, '0') %></span><%- icon(d.icon) %></div>
+        <div class="body"><h3><%= d.name %></h3><p><%= d.summary %></p></div>
+      </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<% if (featured.length) { %>
+<section class="section">
+  <div class="wrap">
+    <div class="head row rv">
+      <div><span class="kicker">Featured product</span><h2>From our product range</h2></div>
+      <a class="link-arrow" href="/products">All products <%- icon('arrow') %></a>
+    </div>
+    <% featured.forEach(p => { %>
+    <div class="feature rv" style="margin-bottom:20px">
+      <div class="shot" role="img" aria-label="<%= p.name %>" style="background-image:url('<%= p.hero_image %>')"></div>
+      <div class="txt">
+        <span class="kicker"><%= p.category_name || '' %></span>
+        <h3><%= p.name %></h3>
+        <p class="tag"><%= p.tagline %></p>
+        <p><%= p.summary %></p>
+        <div class="row">
+          <a class="btn btn-primary" href="/products/<%= p.slug %>">View product</a>
+          <a class="btn btn-ghost" href="/contact?topic=A+demonstration&product=<%= encodeURIComponent(p.name) %>">Ask for a demo</a>
+        </div>
+      </div>
+    </div>
+    <% }) %>
+  </div>
+</section>
+<% } %>
+
+<section class="section dark">
+  <div class="wrap">
+    <div class="head rv"><span class="kicker">Why Marisys</span><h2>What you get when you work with us</h2><p>Six things we hold to on every product and every project.</p></div>
+    <div class="why rv"><% why.forEach(w => { %><div><%- icon(w.icon) %><h4><%= w.title %></h4><p><%= w.text %></p></div><% }) %></div>
+  </div>
+</section>
+
+<% if (testimonials.length) { %>
+<section class="section dark" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv"><span class="kicker">What clients say</span><h2>In their words</h2></div>
+    <div class="quotes"><% testimonials.forEach((t, i) => { %><div class="quote rv rv-d<%= (i % 3) + 1 %>"><p><%= t.quote %></p><div class="who"><% if (t.photo) { %><img src="<%= t.photo %>" alt=""><% } else { %><i><%= (t.name || '?').charAt(0) %></i><% } %><div><b><%= t.name %></b><span><%= [t.role, t.organisation].filter(Boolean).join(', ') %></span></div></div></div><% }) %></div>
+  </div>
+</section>
+<% } %>
+
+<section class="section">
+  <div class="wrap">
+    <div class="head rv"><span class="kicker">Standards and frameworks</span><h2>The rules we design around</h2><p>Maritime technology lives inside a framework of international rules. These are the ones our work refers to most.</p></div>
+    <div class="standards rv"><% standards.forEach(s => { %><div class="std"><b><%= s.title %></b><span><%= s.text %></span></div><% }) %></div>
+  </div>
+</section>
+
+<% if (clients.length) { %>
+<section class="section tight mist" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv" style="text-align:center;margin:0 auto 30px"><span class="kicker">Working with</span></div>
+    <div class="logos rv"><% clients.forEach(c => { %><% if (c.url) { %><a href="<%= c.url %>" target="_blank" rel="noopener"><% } else { %><span><% } %><% if (c.logo) { %><img src="<%= c.logo %>" alt="<%= c.name %>"><% } else { %><%= c.name %><% } %><% if (c.url) { %></a><% } else { %></span><% } %><% }) %></div>
+  </div>
+</section>
+<% } %>
+
+<section class="section mist">
+  <div class="wrap">
+    <div class="head rv"><span class="kicker">How we work</span><h2>From the first conversation to long-term support</h2></div>
+    <div class="process"><% process.forEach((p, i) => { %><div class="proc rv rv-d<%= i + 1 %>"><h4><%= p.title %></h4><p><%= p.text %></p></div><% }) %></div>
+  </div>
+</section>
+
+<% if (news.length) { %>
+<section class="section">
+  <div class="wrap">
+    <div class="head row rv"><div><span class="kicker">News and insights</span><h2>Latest from Marisys</h2></div><a class="link-arrow" href="/news">All articles <%- icon('arrow') %></a></div>
+    <div class="posts"><% news.forEach((n, i) => { %><%- include('../partials/post-card', { n, i }) %><% }) %></div>
+  </div>
+</section>
+<% } %>
+
+<section class="section <%= news.length ? 'mist' : '' %>">
+  <div class="wrap faq-wrap">
+    <div class="head rv"><span class="kicker">Questions</span><h2>Frequently asked</h2><p>Something else on your mind? <a href="/contact">Ask us</a>.</p></div>
+    <div class="rv"><%- include('../partials/faq', { items: faqs }) %></div>
+  </div>
+</section>
+
+<%- include('../partials/cta', { title: 'Have a project in mind?', text: 'Tell us what you need. We will come back with how we would do it.', mist: !news.length }) %>
+<%- include('../partials/foot') %>

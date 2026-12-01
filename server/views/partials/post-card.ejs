@@ -1,0 +1,8 @@
+<a class="post rv rv-d<%= (i % 3) + 1 %>" href="/news/<%= n.slug %>">
+  <%- include('pic', { src: n.cover_image, alt: '', iconName: 'doc', cls: '' }) %>
+  <div class="body">
+    <div class="meta"><span><%= n.category %></span><time datetime="<%= n.published_at %>"><%= new Date(n.published_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) %></time></div>
+    <h3><%= n.title %></h3><p><%= n.excerpt %></p>
+    <span class="link-arrow">Read <%- icon('arrow') %></span>
+  </div>
+</a>

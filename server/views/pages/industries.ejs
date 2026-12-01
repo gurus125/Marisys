@@ -1,0 +1,23 @@
+<%- include('../partials/head') %>
+<%- include('../partials/banner', { crumbs: [{ label: 'Industries' }], title: 'Industries we serve', lead: 'Different parts of the maritime world have different work, rules and people. We shape what we build to each of them.', image: '' }) %>
+<section class="section mist">
+  <div class="wrap">
+    <div class="ind-grid"><% industries.forEach((d, i) => { %>
+      <a class="ind rv rv-d<%= (i % 3) + 1 %>" href="/industries/<%= d.slug %>">
+        <div class="top <%= d.image ? 'has-img' : '' %>"><% if (d.image) { %><img src="<%= d.image %>" alt="" loading="lazy" data-fallback-hide="1"><% } %><span class="n"><%= String(i + 1).padStart(2, '0') %></span><%- icon(d.icon) %></div>
+        <div class="body"><h3><%= d.name %></h3><p><%= d.summary %></p><ul><% d.bullets.forEach(b => { %><li><%= b %></li><% }) %></ul></div>
+      </a>
+    <% }) %></div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap story">
+    <div class="rv"><span class="kicker">One partner</span><h2 style="font-size:clamp(28px,3.2vw,40px);margin:14px 0 18px">From the training room to the office, the ship and the port</h2></div>
+    <div class="prose rv">
+      <p>Many maritime organisations need more than one kind of technology: a simulator in the training room, software in the office, systems on board or in the port, and a website that brings in enquiries. Working with one partner for all of it means the pieces fit together, and there is one team that understands the whole picture.</p>
+      <p>Whatever part of the industry you are in, we start the same way: by learning how your work is done today, and what would make it better.</p>
+      <p style="margin-top:22px"><a class="btn btn-dark" href="/contact">Tell us about your organisation</a></p>
+    </div>
+  </div>
+</section>
+<%- include('../partials/foot') %>

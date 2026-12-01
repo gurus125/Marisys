@@ -1,0 +1,18 @@
+<%- include('../partials/head') %>
+<%- include('../partials/banner', { crumbs: [{ label: 'News', href: '/news' }, { label: post.category }], title: post.title, lead: post.excerpt, image: '' }) %>
+<section class="section">
+  <div class="wrap">
+    <article class="article">
+      <p class="note rv" style="margin:0 0 24px"><%= post.category %> · <time datetime="<%= post.published_at %>"><%= new Date(post.published_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) %></time></p>
+      <% if (post.cover_image) { %><div class="cover rv"><img src="<%= post.cover_image %>" alt="" data-fallback-hide="1"></div><% } %>
+      <div class="prose rv"><%- md(post.body) %></div>
+    </article>
+  </div>
+</section>
+<% if (more.length) { %>
+<section class="section mist">
+  <div class="wrap"><div class="head row rv"><div><span class="kicker">More</span><h2>Keep reading</h2></div><a class="link-arrow" href="/news">All articles <%- icon('arrow') %></a></div>
+  <div class="posts"><% more.forEach((n, i) => { %><%- include('../partials/post-card', { n, i }) %><% }) %></div></div>
+</section>
+<% } %>
+<%- include('../partials/foot') %>
