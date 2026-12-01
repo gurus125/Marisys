@@ -1,15 +1,36 @@
-// Database: SQLite through better-sqlite3. One file, created on first run.
+// Database: SQLite through Node's built-in node:sqlite module (Node 22.13+ or 24+).
+// One file, created on first run. No native compilation is needed.
 const path = require('path');
 const fs = require('fs');
-const Database = require('better-sqlite3');
+let DatabaseSync;
+try { ({ DatabaseSync } = require('node:sqlite')); }
+catch { throw new Error('This app needs Node.js 22.13 or newer (it uses the built-in node:sqlite module). You have ' + process.version + '.'); }
 
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, '..', 'data');
 fs.mkdirSync(DATA_DIR, { recursive: true });
 const DB_PATH = process.env.DB_PATH || path.join(DATA_DIR, 'marisys.db');
 
-const db = new Database(DB_PATH);
-db.pragma('journal_mode = WAL');
-db.pragma('foreign_keys = ON');
+const raw = new DatabaseSync(DB_PATH);
+raw.exec('PRAGMA journal_mode = WAL');
+raw.exec('PRAGMA foreign_keys = ON');
+
+// A small wrapper with the handful of calls the app uses.
+const db = {
+  exec: (sql) => raw.exec(sql),
+  prepare: (sql) => {
+    const st = raw.prepare(sql);
+    return {
+      run: (...args) => { const r = st.run(...args); return { changes: Number(r.changes), lastInsertRowid: Number(r.lastInsertRowid) }; },
+      get: (...args) => st.get(...args),
+      all: (...args) => st.all(...args),
+    };
+  },
+  transaction: (fn) => (...args) => {
+    raw.exec('BEGIN');
+    try { const out = fn(...args); raw.exec('COMMIT'); return out; }
+    catch (e) { raw.exec('ROLLBACK'); throw e; }
+  },
+};
 
 const schema = `
 CREATE TABLE IF NOT EXISTS users (

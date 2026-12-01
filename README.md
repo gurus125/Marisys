@@ -14,7 +14,7 @@ cp .env.example .env     # then edit JWT_SECRET and the admin password
 npm start
 ```
 
-Open http://localhost:3000 for the site and http://localhost:3000/admin for the admin panel.
+Needs Node.js 22.13 or newer. Open http://localhost:3000 for the site and http://localhost:3000/admin for the admin panel.
 
 The first start creates the database (`data/marisys.db`), seeds the starting content and creates the admin user from `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env` (default `admin@marisys.com` / `Marisys@2026`). **Change the password after the first login** (Admin → Users → Edit).
 
@@ -51,7 +51,7 @@ Enquiries are always stored in the admin panel. To also receive an email for eac
 
 ## Deploying
 
-Any host that runs Node 18+ works. Set `NODE_ENV=production`, a long random `JWT_SECRET`, `SITE_URL` (used in the sitemap and links) and keep the `data/` and `public/uploads/` folders on persistent storage: they hold the database and uploaded files.
+Any host that runs Node 22.13 or newer works (the app uses the SQLite module built into Node, so nothing needs compiling). Set `NODE_ENV=production`, a long random `JWT_SECRET`, `SITE_URL` (used in the sitemap and links) and keep the `data/` and `public/uploads/` folders on persistent storage: they hold the database and uploaded files.
 
 With Docker:
 
